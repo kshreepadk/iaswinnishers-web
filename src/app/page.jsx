@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { buildMetadata } from "@/lib/seo";
 import Image from "next/image";
 import HeroStaircase from "@/components/HeroStaircase";
 import CountUp from "@/components/CountUp";
 import MobileCarousel from "@/components/MobileCarousel";
 
-export const metadata = {
-  title: "Personalised UPSC Coaching",
-  alternates: { canonical: "/" },
-};
+export const metadata = buildMetadata({
+  title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
+  absoluteTitle: true,
+  description:
+    "Personalised UPSC and IAS coaching in Bengaluru. One dedicated coach for every aspirant across Prelims, Mains and Interview, with structured GS classes, answer writing and test series.",
+  path: "/",
+});
 
 const FEATURES = [
   {

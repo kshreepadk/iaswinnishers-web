@@ -1,15 +1,17 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
 import VideoEmbed from "@/components/VideoEmbed";
 import { getLatestVideos, YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 
-export const metadata = {
-  title: "Free UPSC Resources | NCERT Booklist, Subject-Wise PYQs & Syllabus Map",
+export const metadata = buildMetadata({
+  title: "UPSC NCERT Booklist, Subject-Wise PYQs and Syllabus Map",
   description:
-    "Free UPSC resources from IAS Winnishers: a prioritized NCERT booklist, 5 years of subject-wise PYQs across GS1, and a full syllabus map. No cost, no obligation.",
-  alternates: { canonical: "/resources" },
-};
+    "UPSC study resources from IAS Winnishers: a prioritized NCERT booklist, 5 years of subject-wise GS1 previous year questions, and a one-page syllabus map. Download instantly.",
+  path: "/resources",
+});
 
 const RESOURCES = [
   {
@@ -42,6 +44,7 @@ export default async function ResourcesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Resources", path: "/resources" }])} />
       <PageHero
         center
         eyebrow="Take Your Next Step"

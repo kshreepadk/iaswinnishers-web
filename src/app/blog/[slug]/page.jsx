@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts, getPostBySlug } from "@/content/blog-posts";
+import JsonLd from "@/components/JsonLd";
+import { buildMetadata, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -10,11 +12,17 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return {
-    title: post.title,
+  return buildMetadata({
+    title: post.seoTitle || post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
-  };
+    path: `/blog/${post.slug}`,
+    type: "article",
+    extraOpenGraph: {
+      ...(post.datePublished ? { publishedTime: post.datePublished } : {}),
+      ...(post.dateModified ? { modifiedTime: post.dateModified } : {}),
+      section: post.category,
+    },
+  });
 }
 
 function Block({ block }) {
@@ -43,13 +51,39 @@ export default async function BlogPostPage({ params }) {
 
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    articleSection: post.category,
+    inLanguage: "en-IN",
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    image: `${SITE_URL}/og-image.png`,
+    ...(post.datePublished ? { datePublished: post.datePublished } : {}),
+    ...(post.dateModified || post.datePublished
+      ? { dateModified: post.dateModified || post.datePublished }
+      : {}),
+    author: { "@id": `${SITE_URL}/about#founder` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+
   return (
     <>
+      <JsonLd
+        data={[
+          articleLd,
+          breadcrumbJsonLd([
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <section className="border-b border-line px-6 pb-10 pt-7">
         <div className="mx-auto max-w-[1200px]">
-          <div className="mb-3.5 text-[13.5px] text-ink-2">
+          <nav aria-label="Breadcrumb" className="mb-3.5 text-[13.5px] text-ink-2">
             <Link href="/" className="hover:text-coral">Home</Link> / <Link href="/blog" className="hover:text-coral">Blog</Link> / {post.category}
-          </div>
+          </nav>
           <span className="eyebrow">{post.category} · {post.readTime}</span>
           <h1 className="mt-3.5 font-display text-[28px] font-semibold leading-tight md:text-[40px]">
             {post.title}

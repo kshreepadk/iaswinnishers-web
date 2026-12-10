@@ -1,13 +1,16 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
-export default function PageHero({ crumb, eyebrow, title, description, center = false }) {
+export default function PageHero({ crumb, path, eyebrow, title, description, center = false }) {
   return (
     <section className={`border-b border-line px-6 pb-10 pt-7 ${center ? "text-center" : ""}`}>
+      {crumb && path && <JsonLd data={breadcrumbJsonLd([{ name: crumb, path }])} />}
       <div className={`mx-auto max-w-[1200px] ${center ? "max-w-[640px]" : ""}`}>
         {crumb && (
-          <div className="mb-3.5 text-[13.5px] text-ink-2">
-            <Link href="/" className="hover:text-coral">Home</Link> / {crumb}
-          </div>
+          <nav aria-label="Breadcrumb" className="mb-3.5 text-[13.5px] text-ink-2">
+            <Link href="/" className="hover:text-coral">Home</Link> / <span aria-current="page">{crumb}</span>
+          </nav>
         )}
         <span className={`eyebrow ${center ? "justify-center" : ""}`}>{eyebrow}</span>
         <h1 className="mt-3.5 font-display text-[30px] font-semibold leading-tight md:text-[46px]">

@@ -1,18 +1,20 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Career Counselling",
+export const metadata = buildMetadata({
+  title: "UPSC Career Counselling in Bengaluru",
   description:
     "IAS Winnishers offers dedicated career counselling alongside UPSC coaching, grounded in a psychometric assessment, because preparation time should never feel wasted.",
-  alternates: { canonical: "/career-counselling" },
-};
+  path: "/career-counselling",
+});
 
 export default function CareerCounsellingPage() {
   return (
     <>
       <PageHero
         crumb="Career Counselling"
+        path="/career-counselling"
         eyebrow="Plan B, Taken Seriously"
         title="Preparing for IAS shouldn't mean putting the rest of your career on hold."
         description="Every aspirant deserves a real Plan B, not as a sign of giving up on Plan A, but because time spent preparing is time that should count either way. That's why career counselling sits alongside your exam coaching, not after it, and it's grounded in a psychometric assessment that maps your actual interests and aptitudes, not just your degree."

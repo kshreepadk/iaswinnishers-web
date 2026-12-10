@@ -8,6 +8,8 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/programs", label: "Programs" },
   { href: "/resources", label: "Resources" },
+  { href: "/current-affairs", label: "Current Affairs" },
+  { href: "/quiz", label: "Quiz" },
   { href: "/career-counselling", label: "Career Counselling" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About Us" },
@@ -31,12 +33,12 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav, hidden below md, no interactivity needed so no JS required for this part */}
-        <ul className="hidden md:flex md:flex-1 md:items-center md:justify-evenly md:gap-8">
+        <ul className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-evenly lg:gap-4 lg:gap-6">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-[15px] font-semibold text-ink hover:text-coral-dark"
+                className="text-[14px] font-semibold text-ink hover:text-coral-dark lg:text-[15px]"
               >
                 {link.label}
               </Link>
@@ -47,7 +49,7 @@ export default function Header() {
         <div className="flex items-center gap-3.5">
           <Link
             href="/contact"
-            className="hidden text-[15px] font-bold text-coral-dark hover:text-coral md:inline"
+            className="hidden text-[15px] font-bold text-coral-dark hover:text-coral lg:inline"
           >
             Contact
           </Link>
@@ -58,7 +60,7 @@ export default function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex flex-col gap-[5px] p-1.5 md:hidden"
+            className="flex flex-col gap-[5px] p-1.5 lg:hidden"
           >
             <span className="block h-[2.5px] w-6 rounded bg-ink" />
             <span className="block h-[2.5px] w-6 rounded bg-ink" />
@@ -77,7 +79,7 @@ export default function Header() {
         full-screen div sitting in the DOM when closed.
       */}
       <div
-        className={`fixed inset-y-0 right-0 z-[60] w-[72%] max-w-[300px] transform overflow-y-auto bg-paper px-6 pb-7 pt-[88px] shadow-[-10px_0_40px_rgba(0,0,0,0.15)] transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-y-0 right-0 z-[60] w-[72%] max-w-[300px] transform overflow-y-auto bg-paper px-6 pb-7 pt-[88px] shadow-[-10px_0_40px_rgba(0,0,0,0.15)] transition-transform duration-300 ease-in-out lg:hidden ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -109,7 +111,7 @@ export default function Header() {
         <div
           role="presentation"
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[55] bg-ink/40 md:hidden"
+          className="fixed inset-0 z-[55] bg-ink/40 lg:hidden"
         />
       )}
     </header>

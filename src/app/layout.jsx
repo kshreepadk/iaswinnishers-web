@@ -1,68 +1,122 @@
 import "./globals.css";
+import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import { OG_IMAGE } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CounsellingPopup from "@/components/CounsellingPopup";
 import FloatingContact from "@/components/FloatingContact";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#D95335",
+};
+
 export const metadata = {
   metadataBase: new URL("https://iaswinnishers.com"),
+  applicationName: "IAS Winnishers",
   title: {
-    default: "IAS Winnishers - Personalised UPSC Coaching",
-    template: "IAS Winnishers - %s",
+    default: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
+    template: "%s | IAS Winnishers",
   },
   description:
     "IAS Winnishers pairs every UPSC aspirant with a dedicated personal coach: structured GS classes, answer-writing, test series, interview guidance and steady mentoring, from your first day to your winning finish.",
+  keywords: [
+    "UPSC coaching Bengaluru",
+    "IAS coaching Bengaluru",
+    "personalised UPSC coaching",
+    "UPSC Prelims Mains Interview",
+    "civil services coaching",
+    "UPSC mentorship",
+  ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://iaswinnishers.com",
+    url: "/",
     siteName: "IAS Winnishers",
-    title: "IAS Winnishers - Personalised UPSC Coaching",
+    title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
     description:
       "One dedicated coach for every aspirant, from your first day to your winning finish.",
-    images: [{ url: "/logo.png", width: 619, height: 100, alt: "IAS Winnishers" }],
+    images: [OG_IMAGE],
   },
   twitter: {
-    card: "summary",
-    title: "IAS Winnishers - Personalised UPSC Coaching",
+    card: "summary_large_image",
+    title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
     description:
       "One dedicated coach for every aspirant, from your first day to your winning finish.",
-    images: ["/logo.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
 export default function RootLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: "IAS Winnishers",
-    description:
-      "Personalised UPSC and IAS coaching pairing every aspirant with a dedicated personal coach.",
-    url: "https://iaswinnishers.com",
-    logo: "https://iaswinnishers.com/logo.png",
-    telephone: "+91-98862-73325",
-    email: "vinayenterprising@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Bengaluru",
-      addressRegion: "Karnataka",
-      addressCountry: "IN",
-    },
-    sameAs: [
-      "https://www.facebook.com/iaswinnisher/",
-      "https://www.instagram.com/iaswinnishers/",
-      "https://www.youtube.com/@vinaykumarr9273",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://iaswinnishers.com/#organization",
+        name: "IAS Winnishers",
+        alternateName: "IAS Winnishers Institute",
+        description:
+          "Personalised UPSC and IAS coaching pairing every aspirant with a dedicated personal coach.",
+        url: "https://iaswinnishers.com",
+        logo: "https://iaswinnishers.com/logo.png",
+        image: "https://iaswinnishers.com/og-image.png",
+        telephone: "+91-98862-73325",
+        email: "vinayenterprising@gmail.com",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          addressCountry: "IN",
+        },
+        areaServed: { "@type": "Country", name: "India" },
+        knowsAbout: ["UPSC Civil Services Examination", "IAS preparation", "UPSC Prelims", "UPSC Mains", "UPSC Interview"],
+        founder: { "@id": "https://iaswinnishers.com/about#founder" },
+        sameAs: [
+          "https://www.facebook.com/iaswinnisher/",
+          "https://www.instagram.com/iaswinnishers/",
+          "https://www.youtube.com/@vinaykumarr9273",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://iaswinnishers.com/#website",
+        url: "https://iaswinnishers.com",
+        name: "IAS Winnishers",
+        inLanguage: "en-IN",
+        publisher: { "@id": "https://iaswinnishers.com/#organization" },
+      },
     ],
   };
 
   return (
-    <html lang="en">
+    <html lang="en-IN" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
       <body className="antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         <div className="bg-coral-dark text-white text-sm">
           <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-2.5">
             <div className="flex flex-wrap items-center gap-5">

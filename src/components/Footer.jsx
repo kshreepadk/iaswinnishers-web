@@ -31,6 +31,10 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-[14.5px]">
               <li><Link href="/about" className="hover:text-marigold">About Us</Link></li>
               <li><Link href="/programs" className="hover:text-marigold">Programs</Link></li>
+              <li><Link href="/resources" className="hover:text-marigold">Resources</Link></li>
+              <li><Link href="/current-affairs" className="hover:text-marigold">Daily Current Affairs</Link></li>
+              <li><Link href="/quiz" className="hover:text-marigold">Quiz</Link></li>
+              <li><Link href="/career-counselling" className="hover:text-marigold">Career Counselling</Link></li>
               <li><Link href="/blog" className="hover:text-marigold">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-marigold">Contact</Link></li>
             </ul>

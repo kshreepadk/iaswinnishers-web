@@ -1,12 +1,14 @@
 // Each post's body is a list of content blocks so the [slug] page can render
 // any post generically without needing custom JSX per article.
+// Optional per-post fields: seoTitle (shorter <title>), datePublished / dateModified (ISO, e.g. "2026-01-15"; add when known, used for Article schema).
 // Block types: h2, h3, p, ul (ul.items is an array of strings)
 
 export const posts = [
   {
     slug: "12-month-study-plan",
     title: "How to Build a 12-Month UPSC Study Plan That Actually Survives Contact With Reality",
-    description: "A realistic, stage-by-stage approach to planning a 12-month UPSC preparation calendar.",
+    seoTitle: "How to Build a 12-Month UPSC Study Plan",
+    description: "A realistic, stage-by-stage approach to planning a 12-month UPSC preparation calendar, with built-in revision cycles, weekly buffer days and monthly reviews with your coach.",
     category: "Strategy",
     readTime: "8 min read",
     body: [
@@ -29,6 +31,7 @@ export const posts = [
   {
     slug: "answer-writing-framework",
     title: "The 3-Part Answer Writing Framework Toppers Actually Use",
+    seoTitle: "UPSC Mains Answer Writing Framework",
     description: "A simple, repeatable structure for UPSC Mains answers that keeps every answer clear under time pressure.",
     category: "Mains",
     readTime: "6 min read",
@@ -53,6 +56,7 @@ export const posts = [
   {
     slug: "staying-steady-managing-stress",
     title: "Staying Steady: Managing Stress Through a Multi-Year UPSC Journey",
+    seoTitle: "Managing Stress During UPSC Preparation",
     description: "Practical, honest ways to manage stress and stay motivated across the years a UPSC preparation journey typically takes.",
     category: "Wellbeing",
     readTime: "5 min read",
@@ -75,6 +79,7 @@ export const posts = [
   {
     slug: "daily-current-affairs-habit",
     title: "Building a Daily Current Affairs Habit You'll Actually Keep",
+    seoTitle: "Daily Current Affairs Habit for UPSC",
     description: "A realistic approach to daily current affairs for UPSC: how much to read, how to take notes, and how to link it to the static syllabus.",
     category: "Current Affairs",
     readTime: "7 min read",
@@ -98,6 +103,7 @@ export const posts = [
   {
     slug: "choosing-upsc-optional-subject",
     title: "How to Choose a UPSC Optional Subject Without Regretting It",
+    seoTitle: "How to Choose a UPSC Optional Subject",
     description: "A practical framework for picking a UPSC Mains optional subject: scoring trends, overlap with GS, resource availability, and genuine interest.",
     category: "Mains",
     readTime: "9 min read",
@@ -121,7 +127,8 @@ export const posts = [
   {
     slug: "week-before-upsc-interview",
     title: "What to Actually Do in the Week Before Your UPSC Interview",
-    description: "A practical, day-by-day approach to the final week before your UPSC personality test.",
+    seoTitle: "What to Do in the Week Before Your UPSC Interview",
+    description: "A practical, day-by-day approach to the final week before your UPSC personality test: how to consolidate what you know, stay calm and arrive prepared.",
     category: "Interview",
     readTime: "6 min read",
     body: [

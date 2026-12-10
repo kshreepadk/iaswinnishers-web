@@ -1,19 +1,33 @@
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-export const metadata = {
-  title: "About Us",
+export const metadata = buildMetadata({
+  title: "About IAS Winnishers and Founder Vinay Kumar Rajgopal",
   description:
     "Why IAS Winnishers exists, how our one-coach-per-aspirant model works, and the founder guiding UPSC Civil Services aspirants through Prelims, Mains and Interview.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://iaswinnishers.com/about#founder",
+        name: "Vinay Kumar Rajgopal",
+        jobTitle: "Founder",
+        image: "https://iaswinnishers.com/team/vinay-kumar.jpg",
+        url: "https://iaswinnishers.com/about#founder",
+        worksFor: { "@id": "https://iaswinnishers.com/#organization" },
+        sameAs: ["https://www.youtube.com/@vinaykumarr9273"],
+      }} />
       <PageHero
         crumb="About Us"
+        path="/about"
         eyebrow="Our Story"
         title="We started IAS Winnishers around one idea: every aspirant deserves their own coach."
       />
@@ -123,7 +137,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1200px] text-center">
           <span className="eyebrow justify-center">The Founder</span>
           <h2 className="mt-3.5 font-display text-3xl font-semibold md:text-[42px]">
-            Meet the Founder
+            Meet the founder
           </h2>
           <div className="mx-auto mt-10 grid max-w-[1000px] items-start gap-8 rounded-lg2 border border-line bg-white p-7 text-left md:grid-cols-[240px_1fr] md:gap-10 md:p-10">
             <Image

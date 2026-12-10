@@ -1,20 +1,22 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { buildMetadata } from "@/lib/seo";
 import LeadForm from "@/components/LeadForm";
 import { posts } from "@/content/blog-posts";
 
-export const metadata = {
-  title: "UPSC Preparation Blog",
+export const metadata = buildMetadata({
+  title: "UPSC Preparation Blog: Strategy and Answer Writing",
   description:
     "Practical, honest articles on UPSC strategy, answer writing, current affairs and staying steady through a multi-year IAS preparation journey.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
     <>
       <PageHero
         crumb="Blog"
+        path="/blog"
         eyebrow="The IAS Winnishers Blog"
         title="Practical writing for a long, honest journey"
         description="Strategy, answer writing, current affairs and the everyday realities of multi-year UPSC preparation, written to actually help, not to fill space."

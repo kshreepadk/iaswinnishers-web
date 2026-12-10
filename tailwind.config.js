@@ -26,9 +26,9 @@ module.exports = {
         line: "#E7D9C3",
       },
       fontFamily: {
-        display: ["Fraunces", "ui-serif", "Georgia", "serif"],
-        body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+        display: ["var(--font-fraunces)", "Fraunces", "ui-serif", "Georgia", "serif"],
+        body: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "IBM Plex Mono", "ui-monospace", "monospace"],
       },
       borderRadius: {
         sm2: "10px",

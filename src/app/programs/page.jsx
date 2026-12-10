@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 
-export const metadata = {
-  title: "UPSC Coaching Programs",
+export const metadata = buildMetadata({
+  title: "UPSC Coaching Programs in Bengaluru",
   description:
-    "Explore IAS Winnishers' UPSC coaching programs: the Foundation to Winning Finish Program, Prelims Mastery, Mains Mastery, Geography/Economy/Current Affairs Made Easy, Interview Guidance, and our Reassess & Restart Program for repeat attempts, each with a dedicated personal coach.",
-  alternates: { canonical: "/programs" },
-};
+    "UPSC coaching programs from IAS Winnishers: Foundation to Winning Finish, Prelims Mastery, Mains Mastery, Geography, Economy and Current Affairs Made Easy, Interview Guidance and Reassess & Restart for repeat attempts.",
+  path: "/programs",
+});
 
 function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets, side }) {
   return (
@@ -38,8 +40,29 @@ function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets,
 export default function ProgramsPage() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "UPSC coaching programs at IAS Winnishers",
+        itemListElement: [
+          ["Foundation to Winning Finish Program", "foundation-to-finish"],
+          ["Reassess & Restart Program", "reassess-restart"],
+          ["Prelims Mastery Program", "prelims-mastery"],
+          ["Mains Mastery Program", "mains-mastery"],
+          ["Geography Made Easy", "geography"],
+          ["Economy Made Easy", "economy"],
+          ["Current Affairs Made Easy", "current-affairs"],
+          ["Interview Guidance", "interview"],
+        ].map(([name, id], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          url: `https://iaswinnishers.com/programs#${id}`,
+        })),
+      }} />
       <PageHero
         crumb="Programs"
+        path="/programs"
         eyebrow="Programs"
         title="A program for wherever you are in the journey"
         description="Every program below comes with a dedicated coach, a personalised plan and full access to the IAS Winnishers learning dashboard on web and mobile."

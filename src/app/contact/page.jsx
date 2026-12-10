@@ -1,18 +1,28 @@
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
+import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-export const metadata = {
-  title: "Contact & Free Counselling",
+export const metadata = buildMetadata({
+  title: "Contact IAS Winnishers and Book a Counselling Call",
   description:
-    "Book a free counselling call with IAS Winnishers or get in touch with us directly in Bengaluru.",
-  alternates: { canonical: "/contact" },
-};
+    "Book a free 20-minute counselling call with an IAS Winnishers coach, or reach us directly by phone, WhatsApp or email in Bengaluru, Karnataka.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        name: "Contact IAS Winnishers",
+        url: "https://iaswinnishers.com/contact",
+        about: { "@id": "https://iaswinnishers.com/#organization" },
+      }} />
       <PageHero
         crumb="Contact"
+        path="/contact"
         eyebrow="Let's Talk"
         title="Start with one honest conversation"
         description="Book a free counselling call, or reach out directly, whichever feels right for where you are."
