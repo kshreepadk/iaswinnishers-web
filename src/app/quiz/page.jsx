@@ -1,14 +1,19 @@
+import { notFound } from "next/navigation";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 import PageHero from "@/components/PageHero";
 import ComingSoon from "@/components/ComingSoon";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata = buildMetadata({
+const baseMetadata = buildMetadata({
   title: "UPSC Quiz: Prelims Practice Questions (Coming Soon)",
   description:
     "A UPSC quiz section from IAS Winnishers is on its way: quick Prelims-style practice questions with explanations. Join the list to be told the day it opens.",
   path: "/quiz",
 });
+
+// Draft page: never indexed, even when visible in preview.
+export const metadata = { ...baseMetadata, robots: { index: false, follow: false } };
 
 const PLANNED = [
   {
@@ -26,6 +31,7 @@ const PLANNED = [
 ];
 
 export default function QuizPage() {
+  if (!DRAFT_PAGES_ENABLED) notFound();
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Quiz", path: "/quiz" }])} />

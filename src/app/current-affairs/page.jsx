@@ -1,14 +1,19 @@
+import { notFound } from "next/navigation";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 import PageHero from "@/components/PageHero";
 import ComingSoon from "@/components/ComingSoon";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata = buildMetadata({
+const baseMetadata = buildMetadata({
   title: "Daily Current Affairs for UPSC (Coming Soon)",
   description:
     "Daily current affairs for UPSC from IAS Winnishers is coming soon: short, exam-focused briefings linked to the static syllabus. Join the list to be told when it starts.",
   path: "/current-affairs",
 });
+
+// Draft page: never indexed, even when visible in preview.
+export const metadata = { ...baseMetadata, robots: { index: false, follow: false } };
 
 const PLANNED = [
   {
@@ -26,6 +31,7 @@ const PLANNED = [
 ];
 
 export default function CurrentAffairsPage() {
+  if (!DRAFT_PAGES_ENABLED) notFound();
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Daily Current Affairs", path: "/current-affairs" }])} />

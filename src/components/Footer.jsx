@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 
 export default function Footer() {
   return (
@@ -32,10 +33,14 @@ export default function Footer() {
               <li><Link href="/about" className="hover:text-marigold">About Us</Link></li>
               <li><Link href="/programs" className="hover:text-marigold">Programs</Link></li>
               <li><Link href="/resources" className="hover:text-marigold">Resources</Link></li>
-              <li><Link href="/current-affairs" className="hover:text-marigold">Daily Current Affairs</Link></li>
-              <li><Link href="/quiz" className="hover:text-marigold">Quiz</Link></li>
+              {DRAFT_PAGES_ENABLED && (
+                <>
+                  <li><Link href="/current-affairs" className="hover:text-marigold">Daily Current Affairs</Link></li>
+                  <li><Link href="/quiz" className="hover:text-marigold">Quiz</Link></li>
+                </>
+              )}
               <li><Link href="/career-counselling" className="hover:text-marigold">Career Counselling</Link></li>
-              <li><Link href="/blog" className="hover:text-marigold">Blog</Link></li>
+              {DRAFT_PAGES_ENABLED && <li><Link href="/blog" className="hover:text-marigold">Blog</Link></li>}
               <li><Link href="/contact" className="hover:text-marigold">Contact</Link></li>
             </ul>
           </div>

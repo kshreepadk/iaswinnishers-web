@@ -3,17 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 
-const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/programs", label: "Programs" },
   { href: "/resources", label: "Resources" },
-  { href: "/current-affairs", label: "Current Affairs" },
-  { href: "/quiz", label: "Quiz" },
+  { href: "/current-affairs", label: "Current Affairs", draft: true },
+  { href: "/quiz", label: "Quiz", draft: true },
   { href: "/career-counselling", label: "Career Counselling" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blog", draft: true },
   { href: "/about", label: "About Us" },
 ];
+
+const NAV_LINKS = ALL_NAV_LINKS.filter((l) => !l.draft || DRAFT_PAGES_ENABLED);
 
 export default function Header() {
   const [open, setOpen] = useState(false);

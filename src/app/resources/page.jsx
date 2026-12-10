@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
 import VideoEmbed from "@/components/VideoEmbed";
@@ -144,14 +145,16 @@ export default async function ResourcesPage() {
         </div>
       </section>
 
-      <section className="bg-paper-2 px-6 py-16">
-        <div className="mx-auto max-w-[1200px] text-center">
-          <span className="eyebrow justify-center">More to Explore</span>
-          <h2 className="mt-3.5 font-display text-2xl font-semibold md:text-[30px]">Prefer to read first?</h2>
-          <p className="mt-3.5 text-ink-2">The blog covers strategy, answer writing, and staying steady through a multi-year UPSC journey.</p>
-          <Link href="/blog" className="btn btn-ghost mt-7">Read the Blog</Link>
-        </div>
-      </section>
+      {DRAFT_PAGES_ENABLED && (
+        <section className="bg-paper-2 px-6 py-16">
+          <div className="mx-auto max-w-[1200px] text-center">
+            <span className="eyebrow justify-center">More to Explore</span>
+            <h2 className="mt-3.5 font-display text-2xl font-semibold md:text-[30px]">Prefer to read first?</h2>
+            <p className="mt-3.5 text-ink-2">The blog covers strategy, answer writing, and staying steady through a multi-year UPSC journey.</p>
+            <Link href="/blog" className="btn btn-ghost mt-7">Read the Blog</Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }

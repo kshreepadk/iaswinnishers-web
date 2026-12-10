@@ -1,17 +1,23 @@
+import { notFound } from "next/navigation";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { buildMetadata } from "@/lib/seo";
 import LeadForm from "@/components/LeadForm";
 import { posts } from "@/content/blog-posts";
 
-export const metadata = buildMetadata({
+const baseMetadata = buildMetadata({
   title: "UPSC Preparation Blog: Strategy and Answer Writing",
   description:
     "Practical, honest articles on UPSC strategy, answer writing, current affairs and staying steady through a multi-year IAS preparation journey.",
   path: "/blog",
 });
 
+// Blog is hidden from the live site for now: never indexed.
+export const metadata = { ...baseMetadata, robots: { index: false, follow: false } };
+
 export default function BlogPage() {
+  if (!DRAFT_PAGES_ENABLED) notFound();
   return (
     <>
       <PageHero

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
 import { posts, getPostBySlug } from "@/content/blog-posts";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return buildMetadata({
+  const meta = buildMetadata({
     title: post.seoTitle || post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }) {
       section: post.category,
     },
   });
+  return { ...meta, robots: { index: false, follow: false } };
 }
 
 function Block({ block }) {
@@ -47,7 +49,7 @@ function Block({ block }) {
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) notFound();
+  if (!post || !DRAFT_PAGES_ENABLED) notFound();
 
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
