@@ -4,6 +4,8 @@ import Image from "next/image";
 import HeroStaircase from "@/components/HeroStaircase";
 import CountUp from "@/components/CountUp";
 import MobileCarousel from "@/components/MobileCarousel";
+import ProgramSlider from "@/components/ProgramSlider";
+import { featuredPrograms } from "@/content/featured-programs";
 
 export const metadata = buildMetadata({
   title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
@@ -39,9 +41,9 @@ const JOURNEY = [
 const PROGRAMS = [
   { tag: "18–22 Months", title: "Foundation to Winning Finish Program", body: "One continuous journey, from your first NCERT to your final interview, the same coach with you at every single stage.", href: "/programs#foundation-to-finish" },
   { tag: "For Repeat Attempts", title: "Reassess & Restart Program", body: "Didn't clear this attempt? A coach helps you honestly assess what happened and rebuild a plan from exactly where you actually are, not from scratch.", href: "/programs#reassess-restart" },
-  { tag: "Objective Round", title: "Prelims Mastery Program", body: "Timed, full-length mock tests on the real exam pattern, with detailed error analysis after every attempt.", href: "/programs#prelims-mastery" },
+  { tag: "Objective Round", title: "Prelims Mastery Program", body: "Timed, full-length mock tests on the real exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
   { tag: "Descriptive Round", title: "Mains Mastery Program", body: "Weekly answer writing across all GS papers, Essay, and your optional subject (Geography, Polity and Psychology especially well covered).", href: "/programs#mains-mastery" },
-  { tag: "Personality Test", title: "Interview Guidance", body: "One-on-one DAF review, personality-test preparation, and steady confidence coaching before the big day.", href: "/programs#interview" },
+  { tag: "Personality Test", title: "Interview Guidance", body: "One-on-one DAF review, personality-test preparation, and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
 ];
 
 const RESOURCES = [
@@ -60,8 +62,15 @@ const TESTIMONIALS = [
 export default function HomePage() {
   return (
     <>
+      {/* FEATURED PROGRAMS SLIDER (top of page) */}
+      <section className="px-6 pb-4 pt-4 md:pt-5" aria-label="Featured programs">
+        <div className="mx-auto max-w-[1200px]">
+          <ProgramSlider slides={featuredPrograms} />
+        </div>
+      </section>
+
       {/* HERO */}
-      <section className="px-6 pb-16 pt-3 md:pb-20 md:pt-4">
+      <section className="px-6 pb-16 pt-8 md:pb-20 md:pt-10">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1.05fr_0.95fr]">
           <div>
             <span className="eyebrow">An Institute for Winning Finish in IAS Exam</span>

@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
   path: "/programs",
 });
 
-function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets, side }) {
+function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets, side, detailsHref }) {
   return (
     <section id={id} className={`px-6 py-16 ${bg}`}>
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-2">
@@ -28,9 +28,16 @@ function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets,
               <li key={b}>{b}</li>
             ))}
           </ul>
-          <Link href="/contact#counselling" className="btn btn-primary mt-3">
-            Ask About This Program
-          </Link>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Link href="/contact#counselling" className="btn btn-primary">
+              Ask About This Program
+            </Link>
+            {detailsHref && (
+              <Link href={detailsHref} className="btn btn-ghost">
+                View full details
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -125,6 +132,7 @@ export default function ProgramsPage() {
 
       <ProgramSection
         id="prelims-mastery"
+        detailsHref="/programs/prelims-mastery"
         bg="bg-paper-2"
         eyebrow="Objective Round · Prelims"
         title="Prelims Mastery Program"
@@ -256,6 +264,7 @@ export default function ProgramsPage() {
 
       <ProgramSection
         id="interview"
+        detailsHref="/programs/interview-guidance"
         reverse
         bg="bg-white"
         eyebrow="Personality Test · Interview"

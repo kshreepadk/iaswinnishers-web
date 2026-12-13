@@ -51,12 +51,12 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-3 text-[14.5px]">
               <li><Link href="/programs#foundation-to-finish" className="hover:text-marigold">Foundation to Winning Finish Program</Link></li>
-              <li><Link href="/programs#prelims-mastery" className="hover:text-marigold">Prelims Mastery Program</Link></li>
+              <li><Link href="/programs/prelims-mastery" className="hover:text-marigold">Prelims Mastery Program</Link></li>
               <li><Link href="/programs#mains-mastery" className="hover:text-marigold">Mains Mastery Program</Link></li>
               <li><Link href="/programs#geography" className="hover:text-marigold">Geography Made Easy</Link></li>
               <li><Link href="/programs#economy" className="hover:text-marigold">Economy Made Easy</Link></li>
               <li><Link href="/programs#current-affairs" className="hover:text-marigold">Current Affairs Made Easy</Link></li>
-              <li><Link href="/programs#interview" className="hover:text-marigold">Interview Guidance</Link></li>
+              <li><Link href="/programs/interview-guidance" className="hover:text-marigold">Interview Guidance</Link></li>
               <li><Link href="/programs#reassess-restart" className="hover:text-marigold">Reassess &amp; Restart Program</Link></li>
             </ul>
           </div>

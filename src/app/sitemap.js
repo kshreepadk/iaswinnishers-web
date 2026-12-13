@@ -10,6 +10,8 @@ export default function sitemap() {
   const staticPages = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/programs", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/programs/prelims-mastery", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/programs/interview-guidance", priority: 0.8, changeFrequency: "monthly" },
     { path: "/resources", priority: 0.8, changeFrequency: "monthly" },
     { path: "/current-affairs", priority: 0.6, changeFrequency: "weekly", draft: true },
     { path: "/quiz", priority: 0.6, changeFrequency: "weekly", draft: true },
