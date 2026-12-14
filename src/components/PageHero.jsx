@@ -18,7 +18,7 @@ export default function PageHero({ crumb, path, parent, eyebrow, title, descript
             <span aria-current="page">{crumb}</span>
           </nav>
         )}
-        <span className={`eyebrow ${center ? "justify-center" : ""}`}>{eyebrow}</span>
+        {eyebrow && <span className={`eyebrow ${center ? "justify-center" : ""}`}>{eyebrow}</span>}
         <h1 className="mt-3.5 font-display text-[30px] font-semibold leading-tight md:text-[46px]">
           {title}
         </h1>

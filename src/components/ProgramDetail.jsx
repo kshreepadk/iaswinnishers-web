@@ -25,7 +25,6 @@ export default function ProgramDetail({ program }) {
         crumb={program.name}
         path={program.path}
         parent={{ label: "Programs", href: "/programs" }}
-        eyebrow={program.eyebrow}
         title={program.name}
         description={program.description}
       />
@@ -51,7 +50,7 @@ export default function ProgramDetail({ program }) {
           <aside className="flex flex-col gap-5">
             <div className="card">
               <span className="mb-2 inline-block rounded-full bg-leaf-light px-3 py-1 text-[11.5px] font-bold uppercase text-leaf">
-                {program.status}
+                {program.openTag}
               </span>
               {program.facts.map((f, i) => (
                 <div key={f.label}>

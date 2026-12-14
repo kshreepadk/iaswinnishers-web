@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 export const metadata = buildMetadata({
   title: "UPSC Coaching Programs in Bengaluru",
   description:
-    "UPSC coaching programs from IAS Winnishers: Foundation to Winning Finish, Prelims Mastery, Mains Mastery, Geography, Economy and Current Affairs Made Easy, Interview Guidance and Reassess & Restart for repeat attempts.",
+    "UPSC coaching programs from IAS Winnishers: Foundation to Winning Finish, Prelims Mastery, Mains Mastery, Geography, Economy and Current Affairs Made Easy, Interview Guidance Program and Reassess & Restart for repeat attempts.",
   path: "/programs",
 });
 
@@ -59,7 +59,7 @@ export default function ProgramsPage() {
           ["Geography Made Easy", "geography"],
           ["Economy Made Easy", "economy"],
           ["Current Affairs Made Easy", "current-affairs"],
-          ["Interview Guidance", "interview"],
+          ["Interview Guidance Program", "interview"],
         ].map(([name, id], i) => ({
           "@type": "ListItem",
           position: i + 1,
@@ -268,7 +268,7 @@ export default function ProgramsPage() {
         reverse
         bg="bg-white"
         eyebrow="Personality Test · Interview"
-        title="Interview Guidance"
+        title="Interview Guidance Program"
         description="The interview tests composure as much as knowledge. We build that composure first, through one-on-one conversations grounded in your own DAF and background, rather than dropping you into an unfamiliar panel and hoping confidence follows."
         bullets={[
           "One-on-one DAF review, question by question, with your coach",

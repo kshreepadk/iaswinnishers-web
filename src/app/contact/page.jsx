@@ -1,12 +1,13 @@
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import { buildMetadata } from "@/lib/seo";
+import { ADDRESS, MAPS_EMBED_URL, MAPS_DIRECTIONS_URL } from "@/lib/siteConfig";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata = buildMetadata({
   title: "Contact IAS Winnishers and Book a Counselling Call",
   description:
-    "Book a free 20-minute counselling call with an IAS Winnishers coach, or reach us directly by phone, WhatsApp or email in Bengaluru, Karnataka.",
+    "Book a free 20-minute counselling call with an IAS Winnishers coach, or reach us directly by phone, WhatsApp or email at Chandra Layout, Bengaluru.",
   path: "/contact",
 });
 
@@ -45,14 +46,21 @@ export default function ContactPage() {
               <ul className="flex flex-col gap-3 text-sm text-ink-2">
                 <li>+91 98862 73325</li>
                 <li>vinayenterprising@gmail.com</li>
-                <li>Bengaluru, Karnataka</li>
+                <li>
+                  <address className="not-italic leading-relaxed">
+                    {ADDRESS.line1},<br />
+                    {ADDRESS.line2},<br />
+                    {ADDRESS.locality}, {ADDRESS.region} {ADDRESS.postalCode}
+                  </address>
+                  <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-block font-semibold text-coral-dark hover:underline">Get directions →</a>
+                </li>
               </ul>
             </div>
             <div className="h-[300px] overflow-hidden rounded-md2 border border-line">
               <iframe
                 title="IAS Winnishers location map"
                 loading="lazy"
-                src="https://www.google.com/maps?q=Bengaluru,Karnataka&output=embed"
+                src={MAPS_EMBED_URL}
                 className="h-full w-full border-0"
               />
             </div>

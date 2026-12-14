@@ -5,13 +5,13 @@ import HeroStaircase from "@/components/HeroStaircase";
 import CountUp from "@/components/CountUp";
 import MobileCarousel from "@/components/MobileCarousel";
 import ProgramSlider from "@/components/ProgramSlider";
-import { featuredPrograms, slideCoach } from "@/content/featured-programs";
+import { featuredPrograms } from "@/content/featured-programs";
 
 export const metadata = buildMetadata({
   title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
   absoluteTitle: true,
   description:
-    "Personalised UPSC and IAS coaching in Bengaluru. One dedicated coach for every aspirant across Prelims, Mains and Interview, with structured GS classes, answer writing and test series.",
+    "Personalised UPSC and IAS coaching in Bengaluru, at Chandra Layout. One dedicated coach for every aspirant across Prelims, Mains and Interview, with structured GS classes, answer writing and test series.",
   path: "/",
 });
 
@@ -43,7 +43,7 @@ const PROGRAMS = [
   { tag: "For Repeat Attempts", title: "Reassess & Restart Program", body: "Didn't clear this attempt? A coach helps you honestly assess what happened and rebuild a plan from exactly where you actually are, not from scratch.", href: "/programs#reassess-restart" },
   { tag: "Objective Round", title: "Prelims Mastery Program", body: "Timed, full-length mock tests on the real exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
   { tag: "Descriptive Round", title: "Mains Mastery Program", body: "Weekly answer writing across all GS papers, Essay, and your optional subject (Geography, Polity and Psychology especially well covered).", href: "/programs#mains-mastery" },
-  { tag: "Personality Test", title: "Interview Guidance", body: "One-on-one DAF review, personality-test preparation, and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
+  { tag: "Personality Test", title: "Interview Guidance Program", body: "One-on-one DAF review, personality-test preparation, and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
 ];
 
 const RESOURCES = [
@@ -53,7 +53,7 @@ const RESOURCES = [
 ];
 
 const TESTIMONIALS = [
-  { photo: "/testimonials/akash-shankar.jpg", name: "Dr. Akash Shankar, IAS", program: "Interview Guidance", quote: "My coach helped me build real clarity before the interview: patient, structured conversations that made me feel prepared instead of anxious on the actual day." },
+  { photo: "/testimonials/akash-shankar.jpg", name: "Dr. Akash Shankar, IAS", program: "Interview Guidance Program", quote: "My coach helped me build real clarity before the interview: patient, structured conversations that made me feel prepared instead of anxious on the actual day." },
   { photo: "/testimonials/shiva-shankar.jpg", name: "Shiva Shankar E, IFS", program: "Mains Test Series", quote: "Weekly tests with detailed, honest feedback made all the difference. Preparing here felt systematic rather than scattered across ten different sources." },
   { photo: "/testimonials/sandesh-nayak.jpg", name: "Sandesh Nayak, IAS", program: "Foundation to Winning Finish Program", quote: "My coach kept me engaged with exam-oriented questions even outside class hours: lively, energetic teaching that never let my momentum drop." },
   { photo: "/testimonials/radhika-g.jpg", name: "Radhika G, IPS", program: "Prelims Mastery Program", quote: "The test series felt exactly like the real exam, and the error analysis after every attempt told me precisely what to fix: nothing vague, always specific." },
@@ -64,7 +64,7 @@ export default function HomePage() {
     <>
       {/* FEATURED PROGRAMS SLIDER (full width, top of page) */}
       <section aria-label="Featured programs">
-        <ProgramSlider slides={featuredPrograms} coach={slideCoach} />
+        <ProgramSlider slides={featuredPrograms} />
       </section>
 
       {/* HERO */}

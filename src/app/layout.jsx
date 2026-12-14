@@ -2,6 +2,7 @@ import "./globals.css";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import { OG_IMAGE } from "@/lib/seo";
+import { ADDRESS, MAPS_URL, OPENING_HOURS } from "@/lib/siteConfig";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -40,6 +41,8 @@ export const metadata = {
     "IAS Winnishers pairs every UPSC aspirant with a dedicated personal coach: structured GS classes, answer-writing, test series, interview guidance and steady mentoring, from your first day to your winning finish.",
   keywords: [
     "UPSC coaching Bengaluru",
+    "UPSC coaching Chandra Layout",
+    "IAS coaching Chandra Layout Bengaluru",
     "IAS coaching Bengaluru",
     "personalised UPSC coaching",
     "UPSC Prelims Mains Interview",
@@ -76,7 +79,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "EducationalOrganization",
+        "@type": ["EducationalOrganization", "LocalBusiness"],
         "@id": "https://iaswinnishers.com/#organization",
         name: "IAS Winnishers",
         alternateName: "IAS Winnishers Institute",
@@ -89,11 +92,27 @@ export default function RootLayout({ children }) {
         email: "vinayenterprising@gmail.com",
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Bengaluru",
-          addressRegion: "Karnataka",
-          addressCountry: "IN",
+          streetAddress: ADDRESS.streetAddress,
+          addressLocality: ADDRESS.locality,
+          addressRegion: ADDRESS.region,
+          postalCode: ADDRESS.postalCode,
+          addressCountry: ADDRESS.country,
         },
-        areaServed: { "@type": "Country", name: "India" },
+        ...(MAPS_URL ? { hasMap: MAPS_URL } : {}),
+        ...(OPENING_HOURS.length
+          ? {
+              openingHoursSpecification: OPENING_HOURS.map((h) => ({
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: h.days,
+                opens: h.opens,
+                closes: h.closes,
+              })),
+            }
+          : {}),
+        areaServed: [
+          { "@type": "City", name: "Bengaluru" },
+          { "@type": "Country", name: "India" },
+        ],
         knowsAbout: ["UPSC Civil Services Examination", "IAS preparation", "UPSC Prelims", "UPSC Mains", "UPSC Interview"],
         founder: { "@id": "https://iaswinnishers.com/about#founder" },
         sameAs: [

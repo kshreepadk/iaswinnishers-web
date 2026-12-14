@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { DRAFT_PAGES_ENABLED } from "@/lib/featureFlags";
+import { ADDRESS, MAPS_DIRECTIONS_URL } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
@@ -56,7 +57,7 @@ export default function Footer() {
               <li><Link href="/programs#geography" className="hover:text-marigold">Geography Made Easy</Link></li>
               <li><Link href="/programs#economy" className="hover:text-marigold">Economy Made Easy</Link></li>
               <li><Link href="/programs#current-affairs" className="hover:text-marigold">Current Affairs Made Easy</Link></li>
-              <li><Link href="/programs/interview-guidance" className="hover:text-marigold">Interview Guidance</Link></li>
+              <li><Link href="/programs/interview-guidance" className="hover:text-marigold">Interview Guidance Program</Link></li>
               <li><Link href="/programs#reassess-restart" className="hover:text-marigold">Reassess &amp; Restart Program</Link></li>
             </ul>
           </div>
@@ -69,7 +70,14 @@ export default function Footer() {
               <li><a href="tel:+919886273325" className="hover:text-marigold">+91 98862 73325</a></li>
               <li><a href="https://wa.me/919886273325" target="_blank" rel="noopener noreferrer" className="hover:text-marigold">WhatsApp Us</a></li>
               <li><a href="mailto:vinayenterprising@gmail.com" className="hover:text-marigold">vinayenterprising@gmail.com</a></li>
-              <li><Link href="/contact" className="hover:text-marigold">Bengaluru, Karnataka</Link></li>
+              <li>
+                <address className="not-italic leading-relaxed">
+                  {ADDRESS.line1},<br />
+                  {ADDRESS.line2},<br />
+                  {ADDRESS.locality}, {ADDRESS.region} {ADDRESS.postalCode}
+                </address>
+                <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-block font-semibold hover:text-marigold">Get directions →</a>
+              </li>
             </ul>
           </div>
         </div>
