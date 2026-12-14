@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
+import { mentorship } from "@/content/featured-programs";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 
@@ -74,6 +75,16 @@ export default function ProgramsPage() {
         title="A program for wherever you are in the journey"
         description="Every program below comes with a dedicated coach, a personalised plan and full access to the IAS Winnishers learning dashboard on web and mobile."
       />
+
+      <section className="border-b border-line bg-leaf-light px-6 py-10">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <div className="max-w-[70ch]">
+            <h2 className="font-display text-xl font-semibold md:text-2xl">{mentorship.title}</h2>
+            <p className="mt-2 text-[15.5px] text-ink-2">{mentorship.body}</p>
+          </div>
+          <Link href="/contact#counselling" className="btn btn-primary flex-none">Ask about mentorship</Link>
+        </div>
+      </section>
 
       <ProgramSection
         id="foundation-to-finish"
