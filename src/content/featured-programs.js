@@ -1,6 +1,14 @@
 // Single source of truth for the two featured programs shown in the home page
 // slider and on their own detail pages. Edit copy here and both places update.
 
+// Coach shown on the home page slider. Swap the photo or caption here if a
+// different coach should appear on a given program.
+export const slideCoach = {
+  photo: "/team/vinay-kumar.jpg",
+  name: "Vinay Kumar Rajgopal",
+  role: "Founder and coach, IAS Winnishers",
+};
+
 export const featuredPrograms = [
   {
     slug: "prelims-mastery",

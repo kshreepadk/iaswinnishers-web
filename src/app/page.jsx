@@ -5,7 +5,7 @@ import HeroStaircase from "@/components/HeroStaircase";
 import CountUp from "@/components/CountUp";
 import MobileCarousel from "@/components/MobileCarousel";
 import ProgramSlider from "@/components/ProgramSlider";
-import { featuredPrograms } from "@/content/featured-programs";
+import { featuredPrograms, slideCoach } from "@/content/featured-programs";
 
 export const metadata = buildMetadata({
   title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
@@ -62,15 +62,13 @@ const TESTIMONIALS = [
 export default function HomePage() {
   return (
     <>
-      {/* FEATURED PROGRAMS SLIDER (top of page) */}
-      <section className="px-6 pb-4 pt-4 md:pt-5" aria-label="Featured programs">
-        <div className="mx-auto max-w-[1200px]">
-          <ProgramSlider slides={featuredPrograms} />
-        </div>
+      {/* FEATURED PROGRAMS SLIDER (full width, top of page) */}
+      <section aria-label="Featured programs">
+        <ProgramSlider slides={featuredPrograms} coach={slideCoach} />
       </section>
 
       {/* HERO */}
-      <section className="px-6 pb-16 pt-8 md:pb-20 md:pt-10">
+      <section className="px-6 pb-16 pt-12 md:pb-20 md:pt-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1.05fr_0.95fr]">
           <div>
             <span className="eyebrow">An Institute for Winning Finish in IAS Exam</span>
