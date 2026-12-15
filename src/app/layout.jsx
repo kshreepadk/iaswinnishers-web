@@ -38,11 +38,13 @@ export const metadata = {
     template: "%s | IAS Winnishers",
   },
   description:
-    "One-on-one UPSC and KPSC KAS coaching at Chandra Layout, Bengaluru: a dedicated personal coach for NCERT foundations, CSAT, Prelims, Mains answer writing and Interview Guidance, from your first day to your winning finish.",
+    "One-on-one UPSC and KPSC KAS coaching at Chandra Layout, Bengaluru: CSAT, test series, Mains answer writing and mock interviews with a dedicated personal coach.",
   keywords: [
     "UPSC coaching Bengaluru",
     "KPSC KAS coaching Bengaluru",
     "CSAT coaching Bengaluru",
+    "UPSC test series Bengaluru",
+    "UPSC mock interview Bengaluru",
     "UPSC coaching Chandra Layout",
     "IAS coaching Chandra Layout Bengaluru",
     "IAS coaching Bengaluru",

@@ -48,6 +48,10 @@ const FAQS = [
     a: "Yes. We coach for the UPSC Civil Services Examination and for KPSC KAS, with your coach mapping the plan to the exam you are preparing for.",
   },
   {
+    q: "Do you offer a test series and mock interviews?",
+    a: "Yes. Prelims Mastery includes a test series of timed, full-length mock tests with error analysis, Mains Mastery includes a Mains test series with answer evaluation, and the Interview Guidance Program includes mock interviews with personalised feedback.",
+  },
+  {
     q: "Who is IAS Winnishers for?",
     a: "College freshers, college students and working professionals. Your coach builds the plan around your time, your background and your starting point.",
   },
@@ -68,7 +72,7 @@ const aboutJsonLd = {
       image: "https://iaswinnishers.com/team/vinay-kumar.jpg",
       url: "https://iaswinnishers.com/about#founder",
       worksFor: { "@id": "https://iaswinnishers.com/#organization" },
-      knowsAbout: ["UPSC Civil Services Examination", "KPSC KAS", "UPSC interview guidance", "Personal coaching"],
+      knowsAbout: ["UPSC Civil Services Examination", "KPSC KAS", "UPSC interview guidance", "UPSC mock interviews", "UPSC test series", "Personal coaching"],
       sameAs: ["https://www.youtube.com/@vinaykumarr9273"],
     },
     {
@@ -159,11 +163,11 @@ export default function AboutPage() {
             <h3>Foundation to Winning Finish Program</h3>
             <p>NCERT-based concept building and a syllabus map tailored to how much time you actually have, carried through every stage in one continuous journey.</p>
             <h3>Prelims Mastery</h3>
-            <p>Timed test series that mirror the real exam, followed by error analysis that tells you exactly what to fix.</p>
+            <p>A Prelims test series of timed mock tests that mirror the real exam, followed by error analysis that tells you exactly what to fix.</p>
             <h3>Mains Mastery</h3>
-            <p>Weekly answer writing across all GS papers and your optional subject (Geography, Polity and Psychology are especially well covered), plus essay practice reviewed line by line by your coach.</p>
+            <p>Weekly answer writing across all GS papers and your optional subject (Geography, Polity and Psychology are especially well covered), plus a Mains test series and essay practice reviewed line by line by your coach.</p>
             <h3>Interview Mastery</h3>
-            <p>One-on-one DAF review and steady, honest conversations that build real confidence for the personality test.</p>
+            <p>One-on-one DAF review, mock interviews with personalised feedback and steady, honest conversations that build real confidence for the personality test.</p>
           </article>
 
           <aside className="flex flex-col gap-5">

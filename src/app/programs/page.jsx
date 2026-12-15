@@ -7,13 +7,15 @@ import PageHero from "@/components/PageHero";
 export const metadata = buildMetadata({
   title: "UPSC & KPSC Coaching Programs in Bengaluru",
   description:
-    "One-on-one UPSC and KPSC KAS coaching programs at Chandra Layout, Bengaluru: CSAT aptitude, Prelims and Mains test and answer evaluation, Interview Guidance.",
+    "One-on-one UPSC and KPSC KAS coaching at Chandra Layout, Bengaluru: CSAT aptitude, Prelims and Mains test series, answer evaluation and mock interviews.",
   keywords: [
     "UPSC coaching programs Bengaluru",
     "KPSC KAS coaching Bengaluru",
     "CSAT coaching Bengaluru",
     "UPSC Mains answer writing",
     "UPSC interview guidance",
+    "UPSC test series Bengaluru",
+    "UPSC mock interview Bengaluru",
     "UPSC coaching Chandra Layout",
   ],
   path: "/programs",
@@ -23,12 +25,12 @@ export const metadata = buildMetadata({
 const PROGRAM_LIST = [
   { id: "foundation-to-finish", name: "Foundation to Winning Finish Program", description: "An 18-22 month one-on-one journey from your first NCERT to your final interview, covering Prelims, CSAT, Mains and Interview for UPSC, with KPSC KAS preparation mapped into the plan." },
   { id: "reassess-restart", name: "Reassess & Restart Program", description: "A structured reset for repeat UPSC and KPSC KAS attempts: an honest review of your last attempt and a fresh plan from where you are." },
-  { id: "prelims-mastery", name: "Prelims Mastery Program", description: "Timed full-length Prelims mock tests, topic-wise error analysis, and CSAT aptitude and logical reasoning practice for Paper II.", url: "https://iaswinnishers.com/programs/prelims-mastery" },
-  { id: "mains-mastery", name: "Mains Mastery Program", description: "Weekly answer writing across GS I-IV, Essay and optional subjects, with structured feedback after every submission." },
+  { id: "prelims-mastery", name: "Prelims Mastery Program", description: "Prelims test series with timed full-length mock tests, topic-wise error analysis, and CSAT aptitude and logical reasoning practice for Paper II.", url: "https://iaswinnishers.com/programs/prelims-mastery" },
+  { id: "mains-mastery", name: "Mains Mastery Program", description: "Weekly answer writing and a Mains test series across GS I-IV, Essay and optional subjects, with structured feedback after every submission." },
   { id: "geography", name: "Geography Made Easy Program", description: "A map-first seasonal program covering Physical, Indian and World Geography." },
   { id: "economy", name: "Economy Made Easy Program", description: "A seasonal program explaining the Budget, Economic Survey, monetary policy and growth indicators in plain language." },
   { id: "current-affairs", name: "Current Affairs Made Easy Program", description: "Seasonal current affairs briefings and compilations linked to the static syllabus." },
-  { id: "interview", name: "Interview Guidance Program", description: "One-on-one DAF review and confidence coaching for the UPSC Personality Test.", url: "https://iaswinnishers.com/programs/interview-guidance" },
+  { id: "interview", name: "Interview Guidance Program", description: "One-on-one DAF review, mock interviews with personalised feedback and confidence coaching for the UPSC Personality Test.", url: "https://iaswinnishers.com/programs/interview-guidance" },
 ];
 
 const coursesJsonLd = {
@@ -179,7 +181,7 @@ export default function ProgramsPage() {
         title="Prelims Mastery Program"
         description="Prelims rewards accuracy under pressure. This program mirrors the actual exam's difficulty and pacing, and every test is followed by a breakdown of exactly which concepts and question types are costing you marks."
         bullets={[
-          "Timed, full-length mock tests on the real exam pattern",
+          "Prelims test series: timed, full-length mock tests on the actual exam pattern",
           "Topic-wise and difficulty-wise error analysis",
           "CSAT Aptitude & Logical Reasoning for Prelims Paper II: concept clarity, speed maths, shortcut methods and timed practice",
           "Useful for KPSC KAS Prelims preparation as well, with your coach adjusting the plan",
@@ -209,7 +211,7 @@ export default function ProgramsPage() {
           "Weekly GS answer writing across GS I–IV",
           "Essay practice with structured feedback",
           "Dedicated optional subject coaching: Geography, Polity, and Psychology are especially well covered",
-          "Full-length Mains test series closer to the exam",
+          "Mains test series with answer evaluation, including full-length tests closer to the exam",
         ]}
         side={
           <>
@@ -313,12 +315,12 @@ export default function ProgramsPage() {
         bg="bg-white"
         eyebrow="Personality Test · Interview"
         title="Interview Guidance Program"
-        description="The interview tests composure as much as knowledge. We build that composure first, through one-on-one conversations grounded in your own DAF and background, rather than dropping you into an unfamiliar panel and hoping confidence follows."
+        description="The interview tests composure as much as knowledge. We build that composure first, through one-on-one conversations grounded in your own DAF and background, and then test it in mock interviews with personalised feedback."
         bullets={[
           "One-on-one DAF review, question by question, with your coach",
           "Steady, ongoing confidence-building conversations",
           "Current affairs and opinion-building sessions",
-          "Personalised feedback as your preparation progresses",
+          "Mock interviews with personalised feedback as your preparation progresses",
         ]}
         side={
           <>
@@ -326,7 +328,7 @@ export default function ProgramsPage() {
             <h3 className="mb-1.5 font-display text-base font-semibold">Format</h3>
             <p className="mb-4 text-sm text-ink-2">One-on-one sessions that build genuine confidence first, grounded in your own DAF.</p>
             <h3 className="mb-1.5 font-display text-base font-semibold">Also includes</h3>
-            <p className="text-sm text-ink-2">Personality-test preparation and steady confidence coaching.</p>
+            <p className="text-sm text-ink-2">Mock interviews, personality-test preparation and steady confidence coaching.</p>
           </>
         }
       />

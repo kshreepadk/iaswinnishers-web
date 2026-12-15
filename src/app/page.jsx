@@ -11,13 +11,15 @@ export const metadata = buildMetadata({
   title: "IAS Winnishers | One-on-One UPSC & KPSC Coaching in Bengaluru",
   absoluteTitle: true,
   description:
-    "Personalised 1:1 UPSC and KPSC/KAS coaching at Chandra Layout, Bengaluru: CSAT, Mains answer writing and Interview Guidance with a dedicated personal coach.",
+    "Personalised 1:1 UPSC and KPSC/KAS coaching at Chandra Layout, Bengaluru: CSAT, test series, Mains answer writing and mock interviews with a dedicated coach.",
   keywords: [
     "UPSC coaching Bengaluru",
     "KPSC KAS coaching Bengaluru",
     "UPSC coaching Chandra Layout",
     "CSAT coaching Bengaluru",
     "1:1 IAS mentorship",
+    "UPSC test series Bengaluru",
+    "UPSC mock interview Bengaluru",
     "IAS Winnishers",
   ],
   path: "/",
@@ -40,9 +42,9 @@ const FEATURES = [
 
 const JOURNEY = [
   { n: "1", title: "Foundation Mastery", body: "NCERT base-building, syllabus mapping and a personalised coaching plan that widens your knowledge, so you become the well-informed person UPSC aspires to recruit." },
-  { n: "2", title: "Prelims & CSAT Mastery", body: "Conceptual excellence, current affairs, CSAT aptitude and weekly tests we proudly call the individual excellence challenge." },
+  { n: "2", title: "Prelims & CSAT Mastery", body: "Conceptual excellence, current affairs, CSAT aptitude and weekly tests and a test series we proudly call the individual excellence challenge." },
   { n: "3", title: "Mains Answer & Optional Mastery", body: "Daily answer writing for General Studies, optional subject depth and essay practice, each with a detailed review session." },
-  { n: "4", title: "Interview & DAF Mastery", body: "One-on-one DAF review, confidence-building conversations and high performance coaching." },
+  { n: "4", title: "Interview & DAF Mastery", body: "One-on-one DAF review, mock interviews with personalised feedback, confidence-building conversations and high performance coaching." },
   { n: "🏁", title: "Winning Finish", body: "You walk in prepared and sure of yourself, and success in the exam follows naturally." },
 ];
 
@@ -50,9 +52,9 @@ const PROGRAMS = [
   { tag: "18-22 Months", title: "Foundation to Winning Finish Program", body: "One continuous journey from your first NCERT to your final interview, with the same coach at every stage.", href: "/programs#foundation-to-finish" },
   { tag: "Prelims Paper II", title: "CSAT Aptitude & Logical Reasoning", body: "Build aptitude, comprehension and logical reasoning with timed practice and honest feedback, so CSAT never decides your Prelims.", href: "/programs/prelims-mastery" },
   { tag: "KAS & Repeat Attempts", title: "KPSC KAS & Reassess/Restart Track", body: "Preparing for Karnataka State Services, or regrouping after a result? A coach helps you see what to change and rebuild from where you are.", href: "/programs#reassess-restart" },
-  { tag: "Objective Round", title: "Prelims Mastery Program", body: "Timed, full-length mock tests on the exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
-  { tag: "GS I-IV, Essay & Optionals", title: "Mains Mastery Program", body: "Weekly answer writing across all GS papers, Essay and your optional subject, with Geography, Polity and Psychology especially well covered.", href: "/programs#mains-mastery" },
-  { tag: "One-on-One DAF & Composure Coaching", title: "Interview Guidance Program", body: "One-on-one DAF review, personality-test preparation and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
+  { tag: "Objective Round", title: "Prelims Mastery Program", body: "A Prelims test series of timed, full-length mock tests on the exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
+  { tag: "GS I-IV, Essay & Optionals", title: "Mains Mastery Program", body: "Weekly answer writing and a Mains test series across all GS papers, Essay and your optional subject, with Geography, Polity and Psychology especially well covered.", href: "/programs#mains-mastery" },
+  { tag: "One-on-One DAF & Composure Coaching", title: "Interview Guidance Program", body: "One-on-one DAF review, mock interviews, personality-test preparation and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
 ];
 
 const RESOURCES = [
