@@ -8,42 +8,51 @@ import ProgramSlider from "@/components/ProgramSlider";
 import { featuredPrograms } from "@/content/featured-programs";
 
 export const metadata = buildMetadata({
-  title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
+  title: "IAS Winnishers | One-on-One UPSC & KPSC Coaching in Bengaluru",
   absoluteTitle: true,
   description:
-    "Personalised UPSC and IAS coaching in Bengaluru, at Chandra Layout. One dedicated coach for every aspirant across Prelims, Mains and Interview, with structured GS classes, answer writing and test series.",
+    "Personalised 1:1 UPSC and KPSC/KAS coaching at Chandra Layout, Bengaluru: CSAT, Mains answer writing and Interview Guidance with a dedicated personal coach.",
+  keywords: [
+    "UPSC coaching Bengaluru",
+    "KPSC KAS coaching Bengaluru",
+    "UPSC coaching Chandra Layout",
+    "CSAT coaching Bengaluru",
+    "1:1 IAS mentorship",
+    "IAS Winnishers",
+  ],
   path: "/",
 });
 
 const FEATURES = [
   {
-    title: "A dedicated personal coach",
-    body: "One coach takes up full responsibility of your entire journey of the preparation. They know your strengths, consistently build on your potential areas of progress, and most importantly work on your cognitive and emotional quotient so as to help you achieve a winning finish in the exam.",
+    title: "Dedicated Personal Coach",
+    body: "One coach owns your whole journey. They know your strengths, build on them week by week, and look after your confidence as closely as your scores.",
   },
   {
-    title: "Structured, staged learning",
-    body: "Foundation, Prelims, Mains and Interview each have a clear plan, so you always know what to study next and why. We call our way of learning ORGANIC and ORGANISED.",
+    title: "Organic & Organised Staged Learning",
+    body: "Foundation, Prelims, Mains and Interview each have a clear plan, so you always know what to study next and why. We call this way of learning ORGANIC and ORGANISED.",
   },
   {
-    title: "Confidence & wellbeing built in",
-    body: "Regular observation of your levels of stress, motivation and mindset are an integral part of our weekly coaching cycle. We want your preparation to be enjoyable and sustainable.",
+    title: "Mindset & Stress Check-ins",
+    body: "Stress, motivation and mindset are checked in every weekly coaching cycle, so your preparation stays enjoyable and sustainable.",
   },
 ];
 
 const JOURNEY = [
-  { n: "1", title: "Foundation Mastery", body: "NCERT base-building, syllabus mapping and a personalised coaching plan and expansion of horizons of your knowledge so that you become that well informed and educated person that UPSC aspires to recruit." },
-  { n: "2", title: "Prelims Mastery", body: "Conceptual excellence, current affairs mastery and weekly tests which we proudly call individual excellence challenge." },
-  { n: "3", title: "Mains Mastery", body: "Daily answer writing for general studies, optional subject depth, and essay practice, all with detailed review session." },
-  { n: "4", title: "Interview Mastery", body: "Comprehensive one-on-one DAF review, confidence-building conversations, and high performance coaching." },
-  { n: "🏁", title: "Winning Finish", body: "You walk in prepared and reassured of yourself and experience its natural consequence: success in the civil service exam." },
+  { n: "1", title: "Foundation Mastery", body: "NCERT base-building, syllabus mapping and a personalised coaching plan that widens your knowledge, so you become the well-informed person UPSC aspires to recruit." },
+  { n: "2", title: "Prelims & CSAT Mastery", body: "Conceptual excellence, current affairs, CSAT aptitude and weekly tests we proudly call the individual excellence challenge." },
+  { n: "3", title: "Mains Answer & Optional Mastery", body: "Daily answer writing for General Studies, optional subject depth and essay practice, each with a detailed review session." },
+  { n: "4", title: "Interview & DAF Mastery", body: "One-on-one DAF review, confidence-building conversations and high performance coaching." },
+  { n: "🏁", title: "Winning Finish", body: "You walk in prepared and sure of yourself, and success in the exam follows naturally." },
 ];
 
 const PROGRAMS = [
-  { tag: "18–22 Months", title: "Foundation to Winning Finish Program", body: "One continuous journey, from your first NCERT to your final interview, the same coach with you at every single stage.", href: "/programs#foundation-to-finish" },
-  { tag: "For Repeat Attempts", title: "Reassess & Restart Program", body: "Didn't clear this attempt? A coach helps you honestly assess what happened and rebuild a plan from exactly where you actually are, not from scratch.", href: "/programs#reassess-restart" },
-  { tag: "Objective Round", title: "Prelims Mastery Program", body: "Timed, full-length mock tests on the real exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
-  { tag: "Descriptive Round", title: "Mains Mastery Program", body: "Weekly answer writing across all GS papers, Essay, and your optional subject (Geography, Polity and Psychology especially well covered).", href: "/programs#mains-mastery" },
-  { tag: "Personality Test", title: "Interview Guidance Program", body: "One-on-one DAF review, personality-test preparation, and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
+  { tag: "18-22 Months", title: "Foundation to Winning Finish Program", body: "One continuous journey from your first NCERT to your final interview, with the same coach at every stage.", href: "/programs#foundation-to-finish" },
+  { tag: "Prelims Paper II", title: "CSAT Aptitude & Logical Reasoning", body: "Build aptitude, comprehension and logical reasoning with timed practice and honest feedback, so CSAT never decides your Prelims.", href: "/programs/prelims-mastery" },
+  { tag: "KAS & Repeat Attempts", title: "KPSC KAS & Reassess/Restart Track", body: "Preparing for Karnataka State Services, or regrouping after a result? A coach helps you see what to change and rebuild from where you are.", href: "/programs#reassess-restart" },
+  { tag: "Objective Round", title: "Prelims Mastery Program", body: "Timed, full-length mock tests on the exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
+  { tag: "GS I-IV, Essay & Optionals", title: "Mains Mastery Program", body: "Weekly answer writing across all GS papers, Essay and your optional subject, with Geography, Polity and Psychology especially well covered.", href: "/programs#mains-mastery" },
+  { tag: "One-on-One DAF & Composure Coaching", title: "Interview Guidance Program", body: "One-on-one DAF review, personality-test preparation and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
 ];
 
 const RESOURCES = [
@@ -71,21 +80,21 @@ export default function HomePage() {
       <section className="px-6 pb-16 pt-12 md:pb-20 md:pt-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <span className="eyebrow">An Institute for Winning Finish in IAS Exam</span>
+            <span className="eyebrow">One-on-One UPSC &amp; KPSC Coaching · Chandra Layout, Bengaluru</span>
             <h1 className="mt-4 font-display text-[34px] font-semibold leading-[1.08] md:text-[54px]">
-              Your journey to <em className="not-italic text-coral">winning finish</em> in civil service exam starts right here
+              Clear <em className="not-italic text-coral">UPSC &amp; KPSC</em> without getting stuck in endless preparation
             </h1>
-            <p className="mt-6 max-w-[54ch] font-display text-lg leading-relaxed text-ink-2">
-              At IAS Winnishers, you are cared for and hand-held in your
-              preparation at every stage of the exam. The journey at IAS
-              Winnishers is a journey of personal transformation. While
-              planning your preparation, simplifying the concepts in the
-              syllabus and evaluating your answers is something that we have
-              traditionally been experts at, keeping you steady, consistent
-              and focused throughout your preparation to help you excel in
-              the exam and achieve your peak performance is the coaching
-              challenge that IAS Winnishers loves to accept and fulfill.
+            <p className="mt-6 max-w-[56ch] font-body text-[17px] leading-relaxed text-ink-2">
+              Whether you are a college fresher, a student or a working
+              professional in Bengaluru or anywhere in India, get a dedicated
+              personal coach for NCERT foundations, CSAT aptitude, Mains answer
+              writing and Personality Test preparation, with a plan built
+              around your life.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact#counselling" className="btn btn-primary">Book Free Counselling</Link>
+              <Link href="/programs" className="btn btn-ghost">Explore Programs</Link>
+            </div>
           </div>
 
           {/* Animated staircase illustration, steps rise into place on load */}
@@ -99,13 +108,12 @@ export default function HomePage() {
       <section className="border-y border-line bg-paper-2 px-6 py-10 text-center">
         <div className="mx-auto max-w-[760px]">
           <p className="font-display text-lg font-semibold leading-relaxed text-ink md:text-xl">
-            Coaching is not a group activity, it&apos;s individualistic and
-            personal. Group activity may generally be called teaching, guiding
-            or training. WE COACH, TEACH AND MENTOR.
-          </p>
-          <p className="mt-3 text-[15px] text-ink-2">
             We teach in groups of small batches. We coach only one person at a
             time. We respect the difference.
+          </p>
+          <p className="mt-3 text-[15px] text-ink-2">
+            Coaching is personal, never a group activity. We coach, teach and
+            mentor, and have done so since 2018.
           </p>
         </div>
       </section>
@@ -127,6 +135,9 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+        <p className="mx-auto mt-8 max-w-[640px] text-center text-[13.5px] text-ink-2">
+          In person at Chandra Layout, Bengaluru, and online across India.
+        </p>
       </section>
 
       {/* WHY US */}
@@ -204,7 +215,7 @@ export default function HomePage() {
           <div className="max-w-[680px]">
             <span className="eyebrow">Programs</span>
             <h2 className="mt-3.5 font-display text-3xl font-semibold leading-tight md:text-[42px]">
-              Choose the stage you're starting from
+              Choose the stage you&apos;re starting from
             </h2>
           </div>
           <MobileCarousel
@@ -313,9 +324,11 @@ export default function HomePage() {
               <h2 className="max-w-[520px] font-display text-2xl font-semibold text-white md:text-[34px]">
                 Ready to meet your coach?
               </h2>
-              <p className="mt-2.5 max-w-[460px] text-white/70">
-                A short, honest conversation: where you stand, what's realistic,
-                and what your first month could look like.
+              <p className="mt-2.5 max-w-[520px] text-white/70">
+                Visit our centre at OJ Plex Complex, Chandra Layout, Bengaluru, or
+                book an online one-on-one counselling call from anywhere in
+                India. A short, honest conversation about where you stand and
+                what your first month could look like.
               </p>
             </div>
             <Link href="/contact#counselling" className="btn w-full justify-center bg-marigold text-ink hover:bg-marigold-dark sm:w-auto">
