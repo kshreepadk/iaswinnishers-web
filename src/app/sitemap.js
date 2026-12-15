@@ -5,7 +5,7 @@ const BASE_URL = "https://iaswinnishers.com";
 
 export default function sitemap() {
   // Update these dates when a page's content meaningfully changes.
-  const lastModified = new Date("2026-12-07");
+  const lastModified = new Date("2026-12-15");
 
   const staticPages = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },

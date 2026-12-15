@@ -325,7 +325,7 @@ export default function HomePage() {
                 Ready to meet your coach?
               </h2>
               <p className="mt-2.5 max-w-[520px] text-white/70">
-                Visit our centre at OJ Plex Complex, Chandra Layout, Bengaluru, or
+                Visit our centre at OJPlex Complex, Chandra Layout, Bengaluru, or
                 book an online one-on-one counselling call from anywhere in
                 India. A short, honest conversation about where you stand and
                 what your first month could look like.

@@ -8,7 +8,7 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "IAS Winnishers: Personalised UPSC coaching in Bengaluru",
+  alt: "IAS Winnishers: One-on-one UPSC and KPSC coaching in Bengaluru",
 };
 
 export function buildMetadata({

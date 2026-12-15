@@ -26,7 +26,8 @@ export const featuredPrograms = [
     bullets: [
       "Timed, full-length mock tests on the actual exam pattern",
       "Topic-wise and difficulty-wise error analysis",
-      "CSAT-focused practice for aspirants who need it",
+      "CSAT Aptitude & Logical Reasoning for Paper II: concept clarity, speed maths, shortcut methods and timed practice",
+      "Useful for KPSC KAS Prelims preparation too, with your coach adjusting the plan",
       "Coach review call after every 3 tests",
     ],
     openTag: "Admissions open now",
@@ -53,7 +54,7 @@ export const featuredPrograms = [
     ],
     seoTitle: "UPSC Prelims Mastery Program: Mock Tests and Error Analysis",
     seoDescription:
-      "The IAS Winnishers Prelims Mastery Program: timed full-length UPSC Prelims mock tests, topic-wise error analysis, CSAT practice and a coach review call after every 3 tests.",
+      "The IAS Winnishers Prelims Mastery Program: timed full-length UPSC Prelims mock tests, topic-wise error analysis, CSAT aptitude practice and a coach review call after every 3 tests.",
     courseDescription:
       "UPSC Prelims preparation through timed mock tests, topic-wise and difficulty-wise error analysis, CSAT practice and regular coach review calls.",
     otherSlug: "interview-guidance",

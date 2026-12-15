@@ -8,9 +8,18 @@ import VideoEmbed from "@/components/VideoEmbed";
 import { getLatestVideos, YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 
 export const metadata = buildMetadata({
-  title: "UPSC NCERT Booklist, Subject-Wise PYQs and Syllabus Map",
+  title: "Free UPSC & KPSC Study Resources | NCERT Booklist, PYQs & Syllabus",
+  absoluteTitle: true,
   description:
-    "UPSC study resources from IAS Winnishers: a prioritized NCERT booklist, 5 years of subject-wise GS1 previous year questions, and a one-page syllabus map. Download instantly.",
+    "Free UPSC and KPSC resources from IAS Winnishers, Bengaluru: a prioritized NCERT booklist, subject-wise PYQs and a one-page UPSC syllabus map. Download now.",
+  keywords: [
+    "UPSC NCERT booklist",
+    "UPSC previous year questions subject wise",
+    "UPSC syllabus map",
+    "KPSC KAS study resources",
+    "UPSC study material Bengaluru",
+    "IAS Winnishers resources",
+  ],
   path: "/resources",
 });
 
@@ -19,12 +28,18 @@ const RESOURCES = [
     slug: "ncert-booklist",
     title: "NCERT Booklist, Prioritized",
     body: "The exact NCERTs to read, and the order to read them in, for every GS subject. No more guessing where to start.",
+    why: "Most aspirants lose their first months on the wrong books. This tells you what to read first and what can wait.",
+    pairsWith: { label: "Foundation to Winning Finish Program", href: "/programs#foundation-to-finish" },
+    pairsNote: "Your coach turns the booklist into a weekly reading plan.",
     file: "/resources/ncert-booklist.pdf",
   },
   {
     slug: "syllabus-map",
     title: "One-Page UPSC Syllabus Map",
     body: "The entire GS syllabus laid out visually on a single page you can keep in front of you.",
+    why: "Seeing the whole syllabus at once helps you link topics, avoid gaps and decide what deserves your time.",
+    pairsWith: { label: "Foundation to Winning Finish Program", href: "/programs#foundation-to-finish" },
+    pairsNote: "Your coach builds your personalised study plan around it.",
     file: "/resources/syllabus-map.pdf",
   },
 ];
@@ -50,7 +65,7 @@ export default async function ResourcesPage() {
         center
         eyebrow="Take Your Next Step"
         title="Tools to help you get moving today"
-        description="A booklist, a full syllabus map, and 5 years of subject-wise PYQs, built to help you make progress right now, whether or not you ever join us."
+        description="A prioritized NCERT booklist, a one-page syllabus map and 5 years of subject-wise PYQs from IAS Winnishers, Bengaluru, built to help you make progress right now, whether or not you ever join us."
       />
 
       <section className="bg-white px-6 py-16">
@@ -63,7 +78,16 @@ export default async function ResourcesPage() {
                 </svg>
               </div>
               <h3 className="font-display text-lg font-semibold">{r.title}</h3>
-              <p className="flex-1 text-sm text-ink-2">{r.body}</p>
+              <p className="text-sm text-ink-2">{r.body}</p>
+              <div className="flex-1 rounded-md2 bg-paper px-4 py-3.5 text-[13.5px] text-ink-2">
+                <strong className="block text-ink">Why you need it</strong>
+                {r.why}
+              </div>
+              <p className="text-[13.5px] text-ink-2">
+                <strong className="text-ink">Pairs with: </strong>
+                <Link href={r.pairsWith.href} className="font-semibold text-coral-dark hover:underline">{r.pairsWith.label}</Link>.{" "}
+                {r.pairsNote}
+              </p>
               <LeadForm source={`resources-${r.slug}`} downloadUrl={r.file} buttonLabel="Get it now" />
             </div>
           ))}
@@ -82,6 +106,19 @@ export default async function ResourcesPage() {
               subject. Download just the one you&apos;re revising right now.
             </p>
           </div>
+          <ol className="mx-auto mt-8 grid max-w-[900px] gap-4 text-left sm:grid-cols-3">
+            {[
+              { t: "Attempt it timed", b: "Solve a subject set against the clock before you look at any answers." },
+              { t: "Study the pattern", b: "Note which topics and question styles keep coming back, year after year." },
+              { t: "Build your revision list", b: "Turn every miss into a topic to revise, ideally with your coach." },
+            ].map((st, i) => (
+              <li key={st.t} className="rounded-md2 border border-line bg-white p-5 text-[14px] text-ink-2">
+                <span className="mb-1 block font-display text-[13px] font-semibold text-coral-dark">Step {i + 1}</span>
+                <strong className="block text-ink">{st.t}</strong>
+                {st.b}
+              </li>
+            ))}
+          </ol>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SUBJECT_PYQS.map((s) => (
               <div key={s.slug} className="flex flex-col gap-3 rounded-lg2 border border-line bg-white p-7">
@@ -91,10 +128,15 @@ export default async function ResourcesPage() {
                   </svg>
                 </div>
                 <h3 className="font-display text-base font-semibold">{s.title}</h3>
+                <p className="text-[13.5px] text-ink-2">See how UPSC asks {s.title} questions and which themes repeat.</p>
                 <LeadForm source={`resources-pyq-${s.slug}`} downloadUrl={s.file} buttonLabel="Get it now" />
               </div>
             ))}
           </div>
+          <p className="mx-auto mt-8 max-w-[640px] text-center text-[14.5px] text-ink-2">
+            Want these turned into a scored test routine with error analysis? See the{" "}
+            <Link href="/programs/prelims-mastery" className="font-semibold text-coral-dark hover:underline">Prelims Mastery Program</Link>.
+          </p>
         </div>
       </section>
 

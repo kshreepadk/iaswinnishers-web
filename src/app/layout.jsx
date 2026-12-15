@@ -34,13 +34,15 @@ export const metadata = {
   metadataBase: new URL("https://iaswinnishers.com"),
   applicationName: "IAS Winnishers",
   title: {
-    default: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
+    default: "IAS Winnishers | One-on-One UPSC & KPSC Coaching in Bengaluru",
     template: "%s | IAS Winnishers",
   },
   description:
-    "IAS Winnishers pairs every UPSC aspirant with a dedicated personal coach: structured GS classes, answer-writing, test series, interview guidance and steady mentoring, from your first day to your winning finish.",
+    "One-on-one UPSC and KPSC KAS coaching at Chandra Layout, Bengaluru: a dedicated personal coach for NCERT foundations, CSAT, Prelims, Mains answer writing and Interview Guidance, from your first day to your winning finish.",
   keywords: [
     "UPSC coaching Bengaluru",
+    "KPSC KAS coaching Bengaluru",
+    "CSAT coaching Bengaluru",
     "UPSC coaching Chandra Layout",
     "IAS coaching Chandra Layout Bengaluru",
     "IAS coaching Bengaluru",
@@ -60,14 +62,14 @@ export const metadata = {
     locale: "en_IN",
     url: "/",
     siteName: "IAS Winnishers",
-    title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
+    title: "IAS Winnishers | One-on-One UPSC & KPSC Coaching in Bengaluru",
     description:
       "One dedicated coach for every aspirant, from your first day to your winning finish.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "IAS Winnishers | Personalised UPSC Coaching in Bengaluru",
+    title: "IAS Winnishers | One-on-One UPSC & KPSC Coaching in Bengaluru",
     description:
       "One dedicated coach for every aspirant, from your first day to your winning finish.",
     images: [OG_IMAGE.url],
@@ -84,8 +86,9 @@ export default function RootLayout({ children }) {
         name: "IAS Winnishers",
         alternateName: "IAS Winnishers Institute",
         description:
-          "Personalised UPSC and IAS coaching pairing every aspirant with a dedicated personal coach.",
+          "One-on-one UPSC and KPSC KAS coaching pairing every aspirant with a dedicated personal coach, established in 2018 at Chandra Layout, Bengaluru.",
         url: "https://iaswinnishers.com",
+        foundingDate: "2018",
         logo: "https://iaswinnishers.com/logo.png",
         image: "https://iaswinnishers.com/og-image.png",
         telephone: "+91-98862-73325",
@@ -113,7 +116,7 @@ export default function RootLayout({ children }) {
           { "@type": "City", name: "Bengaluru" },
           { "@type": "Country", name: "India" },
         ],
-        knowsAbout: ["UPSC Civil Services Examination", "IAS preparation", "UPSC Prelims", "UPSC Mains", "UPSC Interview"],
+        knowsAbout: ["UPSC Civil Services Examination", "KPSC KAS", "CSAT", "IAS preparation", "UPSC Prelims", "UPSC Mains", "UPSC Interview"],
         founder: { "@id": "https://iaswinnishers.com/about#founder" },
         sameAs: [
           "https://www.facebook.com/iaswinnisher/",

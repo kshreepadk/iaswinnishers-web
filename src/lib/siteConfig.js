@@ -3,9 +3,9 @@
 // because matching details are what local search rewards.
 
 export const ADDRESS = {
-  line1: "#1218, First Floor, OJ Plex Complex",
-  line2: "80 Feet Road, Chandra Layout",
-  streetAddress: "#1218, First Floor, OJ Plex Complex, 80 Feet Road, Chandra Layout",
+  line1: "#1218, First Floor, OJPlex Complex",
+  line2: "Chandra Layout",
+  streetAddress: "#1218, First Floor, OJPlex Complex, Chandra Layout",
   locality: "Bengaluru",
   region: "Karnataka",
   postalCode: "560040",
@@ -18,7 +18,9 @@ export const ADDRESS_ONE_LINE = `${ADDRESS.streetAddress}, ${ADDRESS.locality}, 
 // MAPS_URL feeds the "Get directions" link and the hasMap structured data.
 // OPENING_HOURS: e.g. [{ days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "09:00", closes: "18:00" }]
 export const MAPS_URL = "";
-export const OPENING_HOURS = [];
+export const OPENING_HOURS = [
+  { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "20:00" },
+];
 
 export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_ONE_LINE)}&output=embed`;
 export const MAPS_DIRECTIONS_URL =
