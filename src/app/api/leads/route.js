@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabaseServer";
-import { sendThankYouEmail } from "@/lib/email";
+import { sendThankYouEmail, sendOwnerLeadEmail } from "@/lib/email";
+import { sendTelegramNotification } from "@/lib/telegram";
 import { sendWhatsAppNotification } from "@/lib/whatsapp";
 
 // Human-readable titles for the thank-you email, keyed by the resource
@@ -73,18 +74,23 @@ export async function POST(request) {
       return NextResponse.json({ error: "Something went wrong saving your details. Please try again." }, { status: 500 });
     }
 
-    // WhatsApp notification to you (the site owner), for every form
-    // submission, not just resource downloads. Awaited for the same
-    // reliability reason as the thank-you email below: serverless
-    // functions can be frozen right after the response is sent, which
-    // would silently kill an un-awaited request mid-flight. A failed
-    // notification never blocks or fails the response, the lead is
-    // already safely saved regardless.
-    try {
-      await sendWhatsAppNotification({ name, email, phone, stage, message, source });
-    } catch (err) {
-      console.error("WhatsApp notification failed:", err);
-    }
+    // Instant alerts to you (the site owner) for every form submission:
+    // Telegram, email and WhatsApp are sent together, so if one service is
+    // down you still hear about the enquiry. Awaited because serverless
+    // functions can be frozen right after the response is sent, which would
+    // silently kill un-awaited requests. A failed alert never blocks or fails
+    // the response: the lead is already safely saved in the database.
+    const lead = { name, email, phone, stage, message, source };
+    const alerts = await Promise.allSettled([
+      sendTelegramNotification(lead),
+      sendOwnerLeadEmail(lead),
+      sendWhatsAppNotification(lead),
+    ]);
+    alerts.forEach((r, i) => {
+      if (r.status === "rejected") {
+        console.error(`Owner alert ${["telegram", "email", "whatsapp"][i]} failed:`, r.reason);
+      }
+    });
 
     // Resource downloads happen instantly on the page itself (see
     // LeadForm.jsx), but for resource requests specifically (not the

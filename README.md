@@ -109,7 +109,36 @@ gives you) and change the `from` address in `src/lib/email.js` to something
 like `IAS Winnishers <hello@iaswinnishers.com>`. An unverified sending
 domain can land in spam more often — verifying your domain fixes that.
 
-## WhatsApp notifications — do this once
+## Instant enquiry alerts (Telegram + email) — do this once
+
+Every form on the site (contact form, resource downloads, newsletter, waitlists)
+sends you an alert on **Telegram**, by **email** and on **WhatsApp** (if
+configured) at the same time. If one fails, the others still arrive. Every lead
+is also saved in `/admin/leads`.
+
+### Telegram (5 minutes)
+1. In Telegram, search for **@BotFather** and send `/newbot`. Give the bot a name
+   and a username ending in `bot`. BotFather replies with a **token**.
+2. Open your new bot in Telegram and press **Start**, then send it any message.
+3. In a browser, open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates`
+   (put your token in place of `<YOUR_TOKEN>`). Find `"chat":{"id":123456789`.
+   That number is your **chat ID**.
+4. In Vercel: Settings, Environment Variables, add `TELEGRAM_BOT_TOKEN` and
+   `TELEGRAM_CHAT_ID` for Production. To alert several people, make a Telegram
+   group, add the bot to it, and put the group ID (it starts with `-100`) in
+   `TELEGRAM_CHAT_ID`. Separate several IDs with commas.
+
+### Email alert
+Add `OWNER_NOTIFY_EMAIL` in Vercel (your email address). With Resend's default
+sender, it can only deliver to the email address your Resend account was created
+with. To email other addresses, verify your domain in Resend first.
+
+### Finish
+Redeploy in Vercel (environment variable changes only apply after a redeploy),
+then submit the contact form on your site to test. Check Vercel, Logs if
+nothing arrives. Lines like "Telegram not configured" show what is missing.
+
+## WhatsApp notifications (optional, unofficial) — do this once
 
 Whenever **anyone submits any form** on the site — the Contact form, a
 resource download, the newsletter signup — you get a WhatsApp message with
@@ -130,8 +159,10 @@ separate project using the official Meta Business API.
 
 ### Setup
 
-1. **On your phone**, save this contact: `+34 644 84 71 42` (this is
-   CallMeBot's own number, not a company you're signing up with).
+1. **On your phone**, save CallMeBot's bot number as a contact. **Get the
+   current number from the official page**
+   (callmebot.com, "Free API WhatsApp Messages"), because CallMeBot changes
+   it from time to time and an old number will never reply with a key.
 2. **Open WhatsApp** and send this exact message to that number:
    `I allow callmebot to send me messages`
 3. Within a minute or two, you'll get a reply back with your personal API
@@ -148,6 +179,14 @@ separate project using the official Meta Business API.
    number. Add their details as `WHATSAPP_NOTIFY_PHONE_2` and
    `WHATSAPP_APIKEY_2`. If you only want one recipient, just leave both
    of these blank.
+
+### If no key arrives
+- You are probably messaging an outdated number. Re-check the number on the
+  official CallMeBot page and try again.
+- Send the exact text `I allow callmebot to send me messages` from the WhatsApp
+  account of the phone number you will use. Activation can take a few minutes.
+- If it still fails, email support@callmebot.com, or rely on the Telegram and
+  email alerts above, which do not depend on CallMeBot.
 
 ### Testing it
 

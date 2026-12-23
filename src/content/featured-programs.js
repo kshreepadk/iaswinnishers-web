@@ -14,6 +14,51 @@ export const mentorship = {
 
 export const featuredPrograms = [
   {
+    slug: "interview-guidance",
+    path: "/programs/interview-guidance",
+    name: "Interview Guidance Program",
+    eyebrow: "Personality Test · Interview",
+    slideTitle: "Interview Guidance Program",
+    slideBody:
+      "One-on-one DAF review, steady confidence-building conversations and mock interviews with personalised feedback, so you walk into the personality test composed and prepared.",
+    description:
+      "The interview tests composure as much as knowledge. We build that composure first, through one-on-one conversations grounded in your own DAF and background, and then test it in mock interviews with personalised feedback.",
+    bullets: [
+      "One-on-one DAF review, question by question, with your coach",
+      "Steady, ongoing confidence-building conversations",
+      "Current affairs and opinion-building sessions",
+      "Mock interviews with personalised feedback as your preparation progresses",
+    ],
+    openTag: "Now open: join the Interview Guidance Program",
+    who: [
+      "Aspirants preparing for the UPSC personality test",
+      "Aspirants who want to build composure through conversation and mock interviews before the real day",
+      "Aspirants who want their DAF, background and opinions reviewed in depth",
+    ],
+    steps: [
+      { title: "Go through your DAF", body: "Your coach reviews your DAF question by question, covering your background, education, work, hobbies and home state." },
+      { title: "Build confidence steadily", body: "Regular one-to-one conversations help you speak about yourself calmly and clearly." },
+      { title: "Form your own views", body: "Current affairs and opinion-building sessions help you reason through issues in a balanced way." },
+      { title: "Practise in mock interviews", body: "Mock interviews come with personalised feedback after each one, so you keep improving rather than waiting for one final review." },
+      { title: "Settle in for the day", body: "In the final stretch, you consolidate what you have built and get ready to walk in composed." },
+    ],
+    outcomes: [
+      "Comfort in talking about your own DAF and background",
+      "Balanced, well-reasoned views on the issues that matter",
+      "Practice in mock interviews, so the day itself feels familiar",
+    ],
+    facts: [
+      { label: "Format", body: "One-on-one sessions that build genuine confidence first, grounded in your own DAF." },
+      { label: "Also includes", body: "Mock interviews, personality-test preparation and steady confidence coaching." },
+    ],
+    seoTitle: "UPSC Interview Guidance Program: Mock Interviews and DAF Review",
+    seoDescription:
+      "The IAS Winnishers Interview Guidance Program: one-on-one DAF review, mock interviews, confidence-building conversations and personalised feedback for the UPSC personality test.",
+    courseDescription:
+      "UPSC personality test preparation through one-on-one DAF review, mock interviews with personalised feedback, confidence-building conversations and opinion-building sessions.",
+    otherSlug: "prelims-mastery",
+  },
+  {
     slug: "prelims-mastery",
     path: "/programs/prelims-mastery",
     name: "Prelims Mastery Program",
@@ -58,51 +103,6 @@ export const featuredPrograms = [
     courseDescription:
       "UPSC Prelims preparation through timed mock tests, topic-wise and difficulty-wise error analysis, CSAT practice and regular coach review calls.",
     otherSlug: "interview-guidance",
-  },
-  {
-    slug: "interview-guidance",
-    path: "/programs/interview-guidance",
-    name: "Interview Guidance Program",
-    eyebrow: "Personality Test · Interview",
-    slideTitle: "Interview Guidance Program",
-    slideBody:
-      "One-on-one DAF review, steady confidence-building conversations and mock interviews with personalised feedback, so you walk into the personality test composed and prepared.",
-    description:
-      "The interview tests composure as much as knowledge. We build that composure first, through one-on-one conversations grounded in your own DAF and background, and then test it in mock interviews with personalised feedback.",
-    bullets: [
-      "One-on-one DAF review, question by question, with your coach",
-      "Steady, ongoing confidence-building conversations",
-      "Current affairs and opinion-building sessions",
-      "Mock interviews with personalised feedback as your preparation progresses",
-    ],
-    openTag: "Now open: join the Interview Guidance Program",
-    who: [
-      "Aspirants preparing for the UPSC personality test",
-      "Aspirants who want to build composure through conversation and mock interviews before the real day",
-      "Aspirants who want their DAF, background and opinions reviewed in depth",
-    ],
-    steps: [
-      { title: "Go through your DAF", body: "Your coach reviews your DAF question by question, covering your background, education, work, hobbies and home state." },
-      { title: "Build confidence steadily", body: "Regular one-to-one conversations help you speak about yourself calmly and clearly." },
-      { title: "Form your own views", body: "Current affairs and opinion-building sessions help you reason through issues in a balanced way." },
-      { title: "Practise in mock interviews", body: "Mock interviews come with personalised feedback after each one, so you keep improving rather than waiting for one final review." },
-      { title: "Settle in for the day", body: "In the final stretch, you consolidate what you have built and get ready to walk in composed." },
-    ],
-    outcomes: [
-      "Comfort in talking about your own DAF and background",
-      "Balanced, well-reasoned views on the issues that matter",
-      "Practice in mock interviews, so the day itself feels familiar",
-    ],
-    facts: [
-      { label: "Format", body: "One-on-one sessions that build genuine confidence first, grounded in your own DAF." },
-      { label: "Also includes", body: "Mock interviews, personality-test preparation and steady confidence coaching." },
-    ],
-    seoTitle: "UPSC Interview Guidance Program: Mock Interviews and DAF Review",
-    seoDescription:
-      "The IAS Winnishers Interview Guidance Program: one-on-one DAF review, mock interviews, confidence-building conversations and personalised feedback for the UPSC personality test.",
-    courseDescription:
-      "UPSC personality test preparation through one-on-one DAF review, mock interviews with personalised feedback, confidence-building conversations and opinion-building sessions.",
-    otherSlug: "prelims-mastery",
   },
 ];
 
