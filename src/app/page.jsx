@@ -52,7 +52,7 @@ const PROGRAMS = [
   { tag: "18-22 Months", title: "Foundation to Winning Finish Program", body: "One continuous journey from your first NCERT to your final interview, with the same coach at every stage.", href: "/programs#foundation-to-finish" },
   { tag: "Prelims Paper II", title: "CSAT Aptitude & Logical Reasoning", body: "Build aptitude, comprehension and logical reasoning with timed practice and honest feedback, so CSAT never decides your Prelims.", href: "/programs/prelims-mastery" },
   { tag: "KAS & Repeat Attempts", title: "KPSC KAS & Reassess/Restart Track", body: "Preparing for Karnataka State Services, or regrouping after a result? A coach helps you see what to change and rebuild from where you are.", href: "/programs#reassess-restart" },
-  { tag: "Objective Round", title: "Prelims Mastery Program", body: "A Prelims test series of timed, full-length mock tests on the exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery" },
+  { tag: "Objective Round", title: "Prelims Mastery Program", body: "A Prelims test series of timed, full-length mock tests on the exam pattern, with detailed error analysis after every attempt.", href: "/programs/prelims-mastery", linkText: "UPSC prelims test series with mentorship" },
   { tag: "GS I-IV, Essay & Optionals", title: "Mains Mastery Program", body: "Weekly answer writing and a Mains test series across all GS papers, Essay and your optional subject, with Geography, Polity and Psychology especially well covered.", href: "/programs#mains-mastery" },
   { tag: "One-on-One DAF & Composure Coaching", title: "Interview Guidance Program", body: "One-on-one DAF review, mock interviews, personality-test preparation and steady confidence coaching before the big day.", href: "/programs/interview-guidance" },
 ];
@@ -234,7 +234,7 @@ export default function HomePage() {
                 </div>
                 <p className="px-6 text-sm text-ink-2">{p.body}</p>
                 <div className="mt-auto flex items-center justify-end border-t border-line p-6">
-                  <Link href={p.href} className="btn btn-ghost !px-4 !py-2.5 text-sm">Details</Link>
+                  <Link href={p.href} className="btn btn-ghost !px-4 !py-2.5 text-sm">{p.linkText || "Details"}</Link>
                 </div>
               </div>
             ))}

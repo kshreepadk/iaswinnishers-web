@@ -24,6 +24,12 @@ export default function Footer() {
               One-on-one UPSC and KPSC coaching from Chandra Layout, Bengaluru: one
               dedicated coach for every aspirant, from your first day to your winning finish.
             </p>
+            <p className="mt-3 max-w-[32ch] text-sm leading-relaxed">
+              Looking for IAS coaching in Bengaluru for Prelims? Start with our{" "}
+              <Link href="/programs/prelims-mastery" className="underline hover:text-marigold">
+                UPSC prelims test series with mentorship
+              </Link>.
+            </p>
           </div>
 
           <div>

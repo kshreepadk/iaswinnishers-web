@@ -114,6 +114,11 @@ export default function PrelimsSessionForm() {
       {/* honeypot, hidden from real users */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
 
+      <p className="mb-5 text-[14px] leading-relaxed text-[#C8D2E3]">
+        Tell us where you stand. Freshers and repeaters are both welcome, and your coach will use this to
+        shape your daily target UPSC prelims study plan in the 1-on-1 session.
+      </p>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="ps-name" className={label}>Full Name *</label>

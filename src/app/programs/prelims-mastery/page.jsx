@@ -4,12 +4,16 @@ import PrelimsSessionForm from "@/components/PrelimsSessionForm";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "UPSC Prelims Test Series and Mentorship by Vinay Kumar R",
+  title: "UPSC Prelims Test Series 2027 with Mentorship",
   description:
-    "Intensive UPSC Prelims test series and one-on-one mentorship by Vinay Kumar R in Bengaluru and online: daily plan completion, no burnout, exam-day confidence.",
+    "UPSC prelims test series with mentorship by Vinay Kumar R. A 1-on-1 daily target study plan for Prelims 2027, online and in Bengaluru. Book a session.",
   keywords: [
-    "UPSC Prelims test series",
-    "UPSC Prelims mentorship",
+    "UPSC prelims test series with mentorship",
+    "UPSC prelims test series 2027",
+    "1-on-1 UPSC mentorship",
+    "UPSC prelims test series online",
+    "UPSC prelims mentorship Bengaluru",
+    "UPSC prelims repeaters",
     "Prelims Mastery Program",
     "Vinay Kumar R",
     "UPSC coaching Bengaluru",
@@ -34,19 +38,19 @@ const SYSTEM = [
     n: "01",
     tag: "Zero Postponing",
     title: "Daily Plan Completion",
-    body: "Whatever is planned for the day is achieved with excellence. No carrying work over, and no pile-up before a test.",
+    body: "A daily target UPSC prelims study plan that is finished every day with excellence. No carrying work over, and no pile-up before a test.",
   },
   {
     n: "02",
     tag: "Sustainable Pace",
     title: "Consistency, No Burnout",
-    body: "A steady daily rhythm you can hold for months, with rest built in, so consistency never costs you your energy.",
+    body: "1-on-1 UPSC mentorship keeps a steady daily rhythm you can hold for months, with rest built in, so consistency never costs you your energy.",
   },
   {
     n: "03",
     tag: "Exam Readiness",
     title: "Daily Confidence Building",
-    body: "Small daily wins, practised across the test series, build confidence step by step and reduce uncertainty on Prelims day.",
+    body: "Small daily wins across the test series build confidence step by step. Repeaters in particular gain a calmer, clearer approach to Prelims day.",
   },
   {
     n: "04",
@@ -56,13 +60,42 @@ const SYSTEM = [
   },
 ];
 
+const FAQS = [
+  {
+    q: "How to avoid burnout during UPSC Prelims preparation?",
+    a: "Burnout usually comes from plans that are too big to finish, work carried over from one day to the next, and no real rest. A better approach is a daily target UPSC prelims study plan that is realistic, finished every day, and has rest built in, so your pace stays steady for months. In the Prelims Mastery Program your coach reviews the plan with you, adjusts it as your energy and test scores change, and keeps the focus on finishing today's plan well. If stress ever feels overwhelming, please also speak to a qualified mental health professional.",
+  },
+  {
+    q: "How does mentorship support mental wellbeing for UPSC aspirants?",
+    a: "Preparation is long, and doubt, comparison and guilt about postponed work can wear an aspirant down. Vinay Kumar R has over 21 years of experience mentoring aspirants and is the author of Self Love 2.0. His 1-on-1 UPSC mentorship builds discipline on self-respect rather than guilt or exhaustion, with regular conversations that help you stay calm, consistent and confident through the Prelims test series.",
+  },
+  {
+    q: "Is the UPSC prelims test series 2027 suitable for repeaters?",
+    a: "Yes. The program works for first-attempt aspirants and repeaters alike. If you have attempted Prelims before, the one-time 1-on-1 session is a good place to talk through your preparation and rebuild a daily plan you can actually follow.",
+  },
+  {
+    q: "Is the mentorship online or in Bengaluru?",
+    a: "Both. You can join online over Zoom or Google Meet, meet in person at our centre in Chandra Layout, Bengaluru, or take the session by phone. Choose your preferred mode in the booking form.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 const pageLd = [
   {
     "@context": "https://schema.org",
     "@type": "Course",
     name: "Prelims Mastery Program",
     description:
-      "Intensive UPSC Prelims test series and one-on-one mentorship by Vinay Kumar R, with daily plan completion, sustainable consistency, exam-day confidence and mental well-being support.",
+      "UPSC prelims test series with mentorship by Vinay Kumar R for Prelims 2027, online and in Bengaluru: a daily target study plan, sustainable consistency, exam-day confidence and mental well-being support.",
     url: "https://iaswinnishers.com/programs/prelims-mastery",
     inLanguage: "en-IN",
     provider: { "@id": "https://iaswinnishers.com/#organization" },
@@ -71,6 +104,7 @@ const pageLd = [
     { name: "Programs", path: "/programs" },
     { name: "Prelims Mastery Program", path: "/programs/prelims-mastery" },
   ]),
+  faqLd,
 ];
 
 const goldBtn =
@@ -103,13 +137,17 @@ export default function PrelimsMasteryPage() {
       <section className="px-5 pb-14 pt-10 md:pb-20 md:pt-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
           <div>
-            <h1 className="font-display text-[34px] font-semibold leading-[1.1] text-[#F5F7FA] md:text-[52px]">
-              Finish Today&apos;s Plan With Excellence. No Postponing. No Burnout.
+            <h1 className="font-display text-[32px] font-semibold leading-[1.12] text-[#F5F7FA] md:text-[48px]">
+              UPSC Prelims Test Series &amp; Mentorship: Finish Today&apos;s Plan With Excellence
             </h1>
-            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#D3DCEB] md:text-[17px]">
-              An intensive UPSC Prelims test series with one-on-one mentorship by Vinay Kumar R.
-              Complete each day&apos;s plan, build steady daily execution, walk into the exam hall
-              with confidence, and look after your mental well-being all the way to Prelims day.
+            <p className="mt-3 font-display text-lg font-semibold text-[#E5C158] md:text-xl">
+              No Postponing. No Burnout.
+            </p>
+            <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#D3DCEB] md:text-[17px]">
+              An intensive UPSC prelims test series with 1-on-1 UPSC mentorship by Vinay Kumar R,
+              for freshers and repeaters targeting Prelims 2027, online and in Bengaluru. Complete each
+              day&apos;s plan, walk into the exam hall with confidence, and look after your mental
+              well-being all the way to Prelims day.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href="#book-session" className={goldBtn}>Book Your One-Time 1-on-1 Coach Session</a>
@@ -172,8 +210,9 @@ export default function PrelimsMasteryPage() {
               Book Your One-Time 1-on-1 Coach Session
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#D3DCEB]">
-              This is a one-time introductory 1-on-1 session. You speak directly with the coach about
-              your preparation, your daily routine and your Prelims goals before you commit to anything.
+              This is a one-time introductory 1-on-1 UPSC mentorship session. You speak directly with the
+              coach about your preparation and build a daily target UPSC prelims study plan, whether you are
+              a first-attempt aspirant or a repeater, before you commit to anything.
             </p>
             <p className="mt-4 text-[14.5px] leading-relaxed text-[#C8D2E3]">
               Online, in person at Chandra Layout, Bengaluru, or by phone. Fill in the form and we will
@@ -181,6 +220,26 @@ export default function PrelimsMasteryPage() {
             </p>
           </div>
           <PrelimsSessionForm />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-white/10 bg-[#0A1930] px-5 py-14 md:py-20">
+        <div className="mx-auto max-w-[860px]">
+          <h2 className="font-display text-[28px] font-semibold text-[#F5F7FA] md:text-[36px]">
+            Prelims Mentorship FAQs
+          </h2>
+          <div className="mt-8 flex flex-col gap-3">
+            {FAQS.map((f) => (
+              <details key={f.q} className="group rounded-2xl border border-white/10 bg-[#0C1E3A] p-5">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[16px] font-semibold text-[#F5F7FA]">
+                  <h3 className="font-semibold">{f.q}</h3>
+                  <span aria-hidden="true" className="mt-0.5 text-xl leading-none text-[#D4AF37] group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-[#C8D2E3]">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

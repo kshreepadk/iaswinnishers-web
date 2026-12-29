@@ -58,7 +58,7 @@ const coursesJsonLd = {
   ],
 };
 
-function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets, side, detailsHref }) {
+function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets, side, detailsHref, detailsLabel }) {
   return (
     <section id={id} className={`px-6 py-16 ${bg}`}>
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-2">
@@ -82,7 +82,7 @@ function ProgramSection({ id, reverse, bg, eyebrow, title, description, bullets,
             </Link>
             {detailsHref && (
               <Link href={detailsHref} className="btn btn-ghost">
-                View full details
+                {detailsLabel || "View full details"}
               </Link>
             )}
           </div>
@@ -176,6 +176,7 @@ export default function ProgramsPage() {
       <ProgramSection
         id="prelims-mastery"
         detailsHref="/programs/prelims-mastery"
+        detailsLabel="UPSC prelims test series with mentorship"
         bg="bg-paper-2"
         eyebrow="Objective Round · Prelims"
         title="Prelims Mastery Program"
