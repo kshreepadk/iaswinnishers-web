@@ -4,6 +4,7 @@ export function friendlySource(source) {
   if (!source) return "Unknown";
   if (source === "contact-form") return "Contact form (counselling call)";
   if (source === "blog-newsletter") return "Blog newsletter";
+  if (source === "prelims-mastery-session") return "Prelims Mastery 1-on-1 session booking";
   if (source === "quiz-waitlist") return "Quiz waitlist";
   if (source === "current-affairs-waitlist") return "Current affairs waitlist";
   if (source.startsWith("resources-")) {
