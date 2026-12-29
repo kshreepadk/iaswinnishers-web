@@ -114,27 +114,14 @@ const outlineBtn =
 
 export default function PrelimsMasteryPage() {
   return (
-    <div className="bg-[#071326] pb-20 text-[#F5F7FA] md:pb-0">
+    <div className="bg-slate-50 pb-20 text-[#071326] md:pb-0">
       <JsonLd data={pageLd} />
 
       {/* The site's floating call and WhatsApp buttons would sit under the mobile bottom bar on this page. */}
       <style>{`@media (max-width: 767px){a[aria-label="Call now"],a[aria-label="Chat on WhatsApp"]{display:none !important}}`}</style>
 
-      {/* Sticky sub-header, sits just under the main site header */}
-      <div className="sticky top-[62px] z-40 border-b border-white/10 bg-[#0A1930]">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3">
-          <p className="text-[13px] font-semibold leading-snug text-[#D3DCEB] sm:text-sm">
-            IAS Winnishers <span className="text-[#D4AF37]">|</span> Bengaluru &amp; Online
-            <span className="hidden sm:inline"> &bull; One-on-One UPSC Mentorship</span>
-          </p>
-          <a href="#book-session" className="flex-none rounded-full bg-[#D4AF37] px-4 py-2 text-[13px] font-bold text-[#071326] hover:bg-[#E5C158]">
-            Book 1-on-1 Session
-          </a>
-        </div>
-      </div>
-
       {/* Hero */}
-      <section className="px-5 pb-14 pt-10 md:pb-20 md:pt-16">
+      <section className="bg-[#071326] px-5 pb-14 pt-10 text-[#F5F7FA] md:pb-20 md:pt-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
           <div>
             <h1 className="font-display text-[32px] font-semibold leading-[1.12] text-[#F5F7FA] md:text-[48px]">
@@ -185,17 +172,17 @@ export default function PrelimsMasteryPage() {
       </section>
 
       {/* System */}
-      <section className="border-t border-white/10 bg-[#0A1930] px-5 py-14 md:py-20">
+      <section className="border-t border-slate-200 bg-white px-5 py-14 md:py-20">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-[28px] font-semibold text-[#F5F7FA] md:text-[36px]">
+          <h2 className="font-display text-[28px] font-semibold text-[#071326] md:text-[36px]">
             How the Prelims Mastery System Works
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SYSTEM.map((c) => (
-              <div key={c.n} className="rounded-2xl border border-white/10 bg-[#0C1E3A] p-6">
-                <p className="text-sm font-bold tracking-wide text-[#D4AF37]">{c.n} &bull; {c.tag}</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-[#F5F7FA]">{c.title}</h3>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#C8D2E3]">{c.body}</p>
+              <div key={c.n} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <p className="text-sm font-bold tracking-wide text-[#8A6A12]">{c.n} &bull; {c.tag}</p>
+                <h3 className="mt-3 font-display text-lg font-semibold text-[#071326]">{c.title}</h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-slate-600">{c.body}</p>
               </div>
             ))}
           </div>
@@ -203,18 +190,18 @@ export default function PrelimsMasteryPage() {
       </section>
 
       {/* Booking */}
-      <section id="book-session" className="scroll-mt-32 px-5 py-14 md:py-20">
+      <section id="book-session" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-5 py-14 md:py-20">
         <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
           <div>
-            <h2 className="font-display text-[28px] font-semibold text-[#F5F7FA] md:text-[36px]">
+            <h2 className="font-display text-[28px] font-semibold text-[#071326] md:text-[36px]">
               Book Your One-Time 1-on-1 Coach Session
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#D3DCEB]">
+            <p className="mt-4 text-base leading-relaxed text-slate-700">
               This is a one-time introductory 1-on-1 UPSC mentorship session. You speak directly with the
               coach about your preparation and build a daily target UPSC prelims study plan, whether you are
               a first-attempt aspirant or a repeater, before you commit to anything.
             </p>
-            <p className="mt-4 text-[14.5px] leading-relaxed text-[#C8D2E3]">
+            <p className="mt-4 text-[14.5px] leading-relaxed text-slate-600">
               Online, in person at Chandra Layout, Bengaluru, or by phone. Fill in the form and we will
               confirm your slot on WhatsApp.
             </p>
@@ -224,19 +211,19 @@ export default function PrelimsMasteryPage() {
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-white/10 bg-[#0A1930] px-5 py-14 md:py-20">
+      <section className="border-t border-slate-200 bg-white px-5 py-14 md:py-20">
         <div className="mx-auto max-w-[860px]">
-          <h2 className="font-display text-[28px] font-semibold text-[#F5F7FA] md:text-[36px]">
+          <h2 className="font-display text-[28px] font-semibold text-[#071326] md:text-[36px]">
             Prelims Mentorship FAQs
           </h2>
           <div className="mt-8 flex flex-col gap-3">
             {FAQS.map((f) => (
-              <details key={f.q} className="group rounded-2xl border border-white/10 bg-[#0C1E3A] p-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[16px] font-semibold text-[#F5F7FA]">
+              <details key={f.q} className="group rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[16px] font-semibold text-[#071326]">
                   <h3 className="font-semibold">{f.q}</h3>
-                  <span aria-hidden="true" className="mt-0.5 text-xl leading-none text-[#D4AF37] group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="mt-0.5 text-xl leading-none text-[#8A6A12] group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-[#C8D2E3]">{f.a}</p>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">{f.a}</p>
               </details>
             ))}
           </div>

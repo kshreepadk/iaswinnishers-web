@@ -15,8 +15,8 @@ const PRIORITIES = [
 ];
 
 const field =
-  "w-full rounded-lg border border-white/15 bg-[#0A1930] px-4 py-3 text-[15px] text-[#F5F7FA] placeholder:text-[#C8D2E3]/60 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40";
-const label = "mb-1.5 block text-sm font-semibold text-[#D3DCEB]";
+  "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-[15px] text-[#071326] placeholder:text-slate-400 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40";
+const label = "mb-1.5 block text-sm font-semibold text-[#071326]";
 const goldBtn =
   "inline-flex w-full items-center justify-center rounded-full bg-[#D4AF37] px-6 py-3.5 text-[15px] font-bold text-[#071326] transition-colors hover:bg-[#E5C158] disabled:opacity-60 sm:w-auto";
 
@@ -72,16 +72,16 @@ export default function PrelimsSessionForm() {
   if (status === "success" && booked) {
     const msg = `Hi, I have requested my one-time 1-on-1 session for the Prelims Mastery Program. Name: ${booked.name}. Mode: ${booked.mode || "to be confirmed"}. WhatsApp: ${booked.whatsapp}. Please confirm my slot.`;
     return (
-      <div className="rounded-2xl border border-[#D4AF37]/40 bg-[#0C1E3A] p-6 sm:p-8" role="status">
-        <h3 className="font-display text-2xl font-semibold text-[#F5F7FA]">
+      <div className="rounded-2xl border border-[#D4AF37]/60 bg-white p-6 shadow-sm sm:p-8" role="status">
+        <h3 className="font-display text-2xl font-semibold text-[#071326]">
           Thank you, {booked.name.split(" ")[0]}. Your request is in.
         </h3>
-        <dl className="mt-5 grid gap-3 text-[15px] text-[#D3DCEB]">
-          <div><dt className="text-sm text-[#C8D2E3]">Name</dt><dd className="font-semibold text-[#F5F7FA]">{booked.name}</dd></div>
-          <div><dt className="text-sm text-[#C8D2E3]">Session mode</dt><dd className="font-semibold text-[#F5F7FA]">{booked.mode || "To be confirmed"}</dd></div>
-          <div><dt className="text-sm text-[#C8D2E3]">WhatsApp number</dt><dd className="font-semibold text-[#F5F7FA]">{booked.whatsapp}</dd></div>
+        <dl className="mt-5 grid gap-3 text-[15px] text-slate-700">
+          <div><dt className="text-sm text-slate-600">Name</dt><dd className="font-semibold text-[#071326]">{booked.name}</dd></div>
+          <div><dt className="text-sm text-slate-600">Session mode</dt><dd className="font-semibold text-[#071326]">{booked.mode || "To be confirmed"}</dd></div>
+          <div><dt className="text-sm text-slate-600">WhatsApp number</dt><dd className="font-semibold text-[#071326]">{booked.whatsapp}</dd></div>
         </dl>
-        <p className="mt-5 text-[15px] text-[#D3DCEB]">
+        <p className="mt-5 text-[15px] text-slate-700">
           Tap below to confirm your slot with the team on WhatsApp.
         </p>
         <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className={`${goldBtn} mt-4`}>
@@ -94,15 +94,15 @@ export default function PrelimsSessionForm() {
   if (status === "error" && booked) {
     const msg = `Hi, I would like to book the one-time 1-on-1 session for the Prelims Mastery Program. Name: ${booked.name}. Mode: ${booked.mode || "to be confirmed"}. WhatsApp: ${booked.whatsapp}.`;
     return (
-      <div className="rounded-2xl border border-white/15 bg-[#0C1E3A] p-6 sm:p-8" role="alert">
-        <h3 className="font-display text-xl font-semibold text-[#F5F7FA]">We could not submit your request.</h3>
-        <p className="mt-3 text-[15px] text-[#D3DCEB]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" role="alert">
+        <h3 className="font-display text-xl font-semibold text-[#071326]">We could not submit your request.</h3>
+        <p className="mt-3 text-[15px] text-slate-700">
           Please tap the button below and send us a message on WhatsApp instead. We will confirm your session there.
         </p>
         <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className={`${goldBtn} mt-4`}>
           Book on WhatsApp
         </a>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-4 block text-sm font-semibold text-[#E5C158] underline">
+        <button type="button" onClick={() => setStatus("idle")} className="mt-4 block text-sm font-semibold text-[#8A6A12] underline">
           Try the form again
         </button>
       </div>
@@ -110,11 +110,11 @@ export default function PrelimsSessionForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-white/10 bg-[#0C1E3A] p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
       {/* honeypot, hidden from real users */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
 
-      <p className="mb-5 text-[14px] leading-relaxed text-[#C8D2E3]">
+      <p className="mb-5 text-[14px] leading-relaxed text-slate-600">
         Tell us where you stand. Freshers and repeaters are both welcome, and your coach will use this to
         shape your daily target UPSC prelims study plan in the 1-on-1 session.
       </p>
@@ -158,7 +158,7 @@ export default function PrelimsSessionForm() {
         </div>
       </div>
 
-      {error && <p className="mt-4 text-sm font-semibold text-[#E5C158]" role="alert">{error}</p>}
+      {error && <p className="mt-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
 
       <button type="submit" disabled={status === "loading"} className={`${goldBtn} mt-6`}>
         {status === "loading" ? "Sending..." : "Book My One-Time 1-on-1 Session"}
