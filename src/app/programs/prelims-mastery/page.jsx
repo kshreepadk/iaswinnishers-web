@@ -75,7 +75,7 @@ const FAQS = [
   },
   {
     q: "Is the mentorship online or in Bengaluru?",
-    a: "Both. You can join online over Zoom or Google Meet, meet in person at our centre in Chandra Layout, Bengaluru, or take the session by phone. Choose your preferred mode in the booking form.",
+    a: "Both. You can join online over Zoom or Google Meet, meet in person at our centre in Chandra Layout, Bengaluru, or take the session by phone. We will confirm the format with you on WhatsApp when your slot is booked.",
   },
 ];
 
@@ -202,8 +202,8 @@ export default function PrelimsMasteryPage() {
               a first-attempt aspirant or a repeater, before you commit to anything.
             </p>
             <p className="mt-4 text-[14.5px] leading-relaxed text-slate-600">
-              Online, in person at Chandra Layout, Bengaluru, or by phone. Fill in the form and we will
-              confirm your slot on WhatsApp.
+              Fill in the form and we will confirm your slot and the session format (online, in person at
+              Chandra Layout, Bengaluru, or by phone) on WhatsApp.
             </p>
           </div>
           <PrelimsSessionForm />

@@ -5,14 +5,7 @@ import { useState } from "react";
 const WHATSAPP_NUMBER = "919886273325";
 
 const PROFILES = ["College Fresher / Student", "Working Professional", "Repeater / Attempted Earlier"];
-const ATTEMPTS = ["UPSC Prelims 2027", "UPSC Prelims 2028", "State PCS / Foundation"];
-const MODES = ["Online Zoom/Google Meet", "In-Person Bengaluru", "Phone Call"];
-const PRIORITIES = [
-  "Keeping daily targets without postponing",
-  "Preventing burnout & study guilt",
-  "Building exam-day confidence",
-  "Balancing college/work with Prelims tests",
-];
+const ATTEMPTS = ["UPSC Prelims 2027", "UPSC Prelims 2028"];
 
 const field =
   "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-[15px] text-[#071326] placeholder:text-slate-400 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40";
@@ -38,8 +31,6 @@ export default function PrelimsSessionForm() {
       whatsapp: f.whatsapp.value.trim(),
       profile: f.profile.value,
       attempt: f.attempt.value,
-      mode: f.mode.value,
-      priority: f.priority.value,
       website: f.website.value, // honeypot
     };
 
@@ -70,7 +61,7 @@ export default function PrelimsSessionForm() {
   }
 
   if (status === "success" && booked) {
-    const msg = `Hi, I have requested my one-time 1-on-1 session for the Prelims Mastery Program. Name: ${booked.name}. Mode: ${booked.mode || "to be confirmed"}. WhatsApp: ${booked.whatsapp}. Please confirm my slot.`;
+    const msg = `Hi, I have requested my one-time 1-on-1 session for the Prelims Mastery Program. Name: ${booked.name}. WhatsApp: ${booked.whatsapp}. Please confirm my slot.`;
     return (
       <div className="rounded-2xl border border-[#D4AF37]/60 bg-white p-6 shadow-sm sm:p-8" role="status">
         <h3 className="font-display text-2xl font-semibold text-[#071326]">
@@ -78,7 +69,6 @@ export default function PrelimsSessionForm() {
         </h3>
         <dl className="mt-5 grid gap-3 text-[15px] text-slate-700">
           <div><dt className="text-sm text-slate-600">Name</dt><dd className="font-semibold text-[#071326]">{booked.name}</dd></div>
-          <div><dt className="text-sm text-slate-600">Session mode</dt><dd className="font-semibold text-[#071326]">{booked.mode || "To be confirmed"}</dd></div>
           <div><dt className="text-sm text-slate-600">WhatsApp number</dt><dd className="font-semibold text-[#071326]">{booked.whatsapp}</dd></div>
         </dl>
         <p className="mt-5 text-[15px] text-slate-700">
@@ -92,7 +82,7 @@ export default function PrelimsSessionForm() {
   }
 
   if (status === "error" && booked) {
-    const msg = `Hi, I would like to book the one-time 1-on-1 session for the Prelims Mastery Program. Name: ${booked.name}. Mode: ${booked.mode || "to be confirmed"}. WhatsApp: ${booked.whatsapp}.`;
+    const msg = `Hi, I would like to book the one-time 1-on-1 session for the Prelims Mastery Program. Name: ${booked.name}. WhatsApp: ${booked.whatsapp}.`;
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" role="alert">
         <h3 className="font-display text-xl font-semibold text-[#071326]">We could not submit your request.</h3>
@@ -140,20 +130,6 @@ export default function PrelimsSessionForm() {
           <select id="ps-attempt" name="attempt" defaultValue="" className={field}>
             <option value="">Select your target</option>
             {ATTEMPTS.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="ps-mode" className={label}>Session Mode</label>
-          <select id="ps-mode" name="mode" defaultValue="" className={field}>
-            <option value="">Select a mode</option>
-            {MODES.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="ps-priority" className={label}>Biggest Priority Right Now</label>
-          <select id="ps-priority" name="priority" defaultValue="" className={field}>
-            <option value="">Select your priority</option>
-            {PRIORITIES.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
       </div>

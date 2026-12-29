@@ -55,8 +55,6 @@ export async function POST(request) {
   const whatsapp = clean(body?.whatsapp, 30);
   const profile = clean(body?.profile);
   const attempt = clean(body?.attempt);
-  const mode = clean(body?.mode);
-  const priority = clean(body?.priority);
 
   if (!name || whatsapp.replace(/\D/g, "").length < 10) {
     return NextResponse.json({ ok: false }, { status: 400 });
@@ -69,8 +67,6 @@ export async function POST(request) {
     `WhatsApp: ${whatsapp}`,
     `Profile: ${profile || "-"}`,
     `Target attempt: ${attempt || "-"}`,
-    `Session mode: ${mode || "-"}`,
-    `Biggest priority: ${priority || "-"}`,
   ].join("\n");
 
   const [telegramOk, savedOk] = await Promise.all([
@@ -83,7 +79,7 @@ export async function POST(request) {
           email: null,
           phone: whatsapp,
           stage: profile || null,
-          message: `Target: ${attempt || "-"} | Mode: ${mode || "-"} | Priority: ${priority || "-"}`,
+          message: `Target: ${attempt || "-"}`,
           source: "prelims-mastery-session",
         });
         if (error) {
